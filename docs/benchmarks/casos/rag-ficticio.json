@@ -1,0 +1,399 @@
+{
+  "_doc": "Preguntas sobre los documentos ficticios de corpus/ (Acme Corp, una empresa inventada que alquila salas). 'evidencia' son frases literales del documento que contienen la respuesta: un fragmento es relevante si incluye alguna. 'espera' son grupos de palabras: la respuesta debe contener al menos una de cada grupo (sin tildes ni mayúsculas), como en rag.json. Las preguntas de 'fuera' no tienen respuesta en los documentos: 'cercana' trata un tema que sí aparece, 'ajena' no. Definición de los tipos y de las métricas en docs/EVALUACION-RAG.md.",
+  "dentro": [
+    {
+      "id": "directa-kilometro",
+      "tipo": "directa",
+      "idioma": "es",
+      "pregunta": "¿A cuánto se compensa el kilómetro con coche propio?",
+      "espera": [["0,26", "0.26"]],
+      "evidencia": [{"documento": "politica-viajes-y-gastos.md", "texto": "se compensa a 0,26 euros por kilómetro"}]
+    },
+    {
+      "id": "directa-hotel-espana",
+      "tipo": "directa",
+      "idioma": "es",
+      "pregunta": "¿Cuál es el límite por noche de hotel en España?",
+      "espera": [["110"]],
+      "evidencia": [{"documento": "politica-viajes-y-gastos.md", "texto": "110 euros en España"}]
+    },
+    {
+      "id": "directa-tres-ofertas",
+      "tipo": "directa",
+      "idioma": "es",
+      "pregunta": "¿A partir de qué importe se piden tres ofertas por escrito?",
+      "espera": [["3.000", "3000"]],
+      "evidencia": [{"documento": "procedimiento-compras.md", "texto": "A partir de 3.000 euros se piden tres ofertas por escrito"}]
+    },
+    {
+      "id": "directa-p1-solucion",
+      "tipo": "directa",
+      "idioma": "es",
+      "pregunta": "¿En cuánto tiempo hay que solucionar una incidencia P1?",
+      "espera": [["4 horas", "cuatro horas"]],
+      "evidencia": [{"documento": "procedimiento-incidencias.md", "texto": "Respuesta en 15 minutos y solución en 4 horas"}]
+    },
+    {
+      "id": "directa-copias-anuales",
+      "tipo": "directa",
+      "idioma": "es",
+      "pregunta": "¿Cuánto tiempo se guardan las copias anuales?",
+      "espera": [["seis anos", "6 anos"]],
+      "evidencia": [{"documento": "plan-copias-y-continuidad.md", "texto": "las anuales seis años"}]
+    },
+    {
+      "id": "directa-vacaciones",
+      "tipo": "directa",
+      "idioma": "es",
+      "pregunta": "¿Cuántos días de vacaciones hay al año?",
+      "espera": [["24"]],
+      "evidencia": [{"documento": "guia-acogida.md", "texto": "Las vacaciones son 24 días laborables al año"}]
+    },
+    {
+      "id": "directa-formacion",
+      "tipo": "directa",
+      "idioma": "es",
+      "pregunta": "¿De cuánto dinero dispone cada persona para formación?",
+      "espera": [["600"]],
+      "evidencia": [{"documento": "guia-acogida.md", "texto": "600 euros al año para formación"}]
+    },
+    {
+      "id": "directa-registro-riesgos",
+      "tipo": "directa",
+      "idioma": "es",
+      "pregunta": "¿Cada cuánto se revisa el registro de riesgos del portal de reservas?",
+      "espera": [["viernes"]],
+      "evidencia": [{"documento": "registro-riesgos-portal-reservas.md", "texto": "El registro se revisa cada viernes"}]
+    },
+    {
+      "id": "directa-dias-presenciales",
+      "tipo": "directa",
+      "idioma": "es",
+      "pregunta": "¿Qué día de la semana es presencial para todo el mundo?",
+      "espera": [["miercoles"]],
+      "evidencia": [{"documento": "politica-teletrabajo.md", "texto": "Los miércoles son presenciales para todo el mundo"}]
+    },
+    {
+      "id": "directa-facturas",
+      "tipo": "directa",
+      "idioma": "es",
+      "pregunta": "¿A cuántos días se pagan las facturas?",
+      "espera": [["30"]],
+      "evidencia": [{"documento": "procedimiento-compras.md", "texto": "Las facturas se pagan a 30 días"}]
+    },
+    {
+      "id": "parafrasis-robo-cuenta",
+      "tipo": "paráfrasis",
+      "idioma": "es",
+      "pregunta": "Un proveedor nos escribe diciendo que ahora cobra en otro banco. ¿Qué tengo que hacer?",
+      "espera": [["telefono", "llama"], ["contacto", "conocid"]],
+      "evidencia": [{"documento": "procedimiento-compras.md", "texto": "Un cambio de cuenta bancaria se confirma siempre por teléfono con un contacto ya conocido"}]
+    },
+    {
+      "id": "parafrasis-perdi-ticket",
+      "tipo": "paráfrasis",
+      "idioma": "es",
+      "pregunta": "He perdido el tique de un café de 4 euros, ¿me lo devuelven?",
+      "espera": [["10 euros"]],
+      "evidencia": [{"documento": "politica-viajes-y-gastos.md", "texto": "Un gasto sin recibo solo se abona si es menor de 10 euros"}]
+    },
+    {
+      "id": "parafrasis-playa-fuera-ue",
+      "tipo": "paráfrasis",
+      "idioma": "es",
+      "pregunta": "¿Puedo pasar un mes trabajando desde Marruecos?",
+      "espera": [["no esta permitid", "no esta autorizad", "no se permite", "no permite", "no puedes", "no podrias", "no es posible", "prohib", "negativa"], ["union europea"]],
+      "evidencia": [{"documento": "politica-teletrabajo.md", "texto": "Fuera de la Unión Europea no está permitido"}]
+    },
+    {
+      "id": "parafrasis-quien-manda",
+      "tipo": "paráfrasis",
+      "idioma": "es",
+      "pregunta": "Si la oficina se inunda y Clara no coge el teléfono, ¿quién decide?",
+      "espera": [["bruno lara"]],
+      "evidencia": [{"documento": "plan-copias-y-continuidad.md", "texto": "La decisión la toma Clara Vega y, si no está localizable, Bruno Lara"}]
+    },
+    {
+      "id": "parafrasis-noche-taxi",
+      "tipo": "paráfrasis",
+      "idioma": "es",
+      "pregunta": "Llego al aeropuerto a medianoche. ¿Puedo coger un taxi y pasarlo como gasto?",
+      "espera": [["22"], ["7"]],
+      "evidencia": [{"documento": "politica-viajes-y-gastos.md", "texto": "El taxi se paga entre las 22:00 y las 7:00"}]
+    },
+    {
+      "id": "parafrasis-trocear",
+      "tipo": "paráfrasis",
+      "idioma": "es",
+      "pregunta": "¿Puedo dividir un pedido grande en varios pequeños para que no lo tenga que aprobar nadie más?",
+      "espera": [["falta grave"]],
+      "evidencia": [{"documento": "procedimiento-compras.md", "texto": "Partir una compra para no llegar a un límite se considera una falta grave"}]
+    },
+    {
+      "id": "parafrasis-datos-perdidos",
+      "tipo": "paráfrasis",
+      "idioma": "es",
+      "pregunta": "Si se rompe el servidor de reservas, ¿cuánto trabajo podemos llegar a perder como mucho?",
+      "espera": [["6 horas", "seis horas"]],
+      "evidencia": [{"documento": "plan-copias-y-continuidad.md", "texto": "no perder más de 6 horas de datos"}]
+    },
+    {
+      "id": "parafrasis-silla",
+      "tipo": "paráfrasis",
+      "idioma": "es",
+      "pregunta": "¿Quién tiene derecho a pedir una silla para casa?",
+      "espera": [["ampliada"]],
+      "evidencia": [{"documento": "politica-teletrabajo.md", "texto": "modalidad ampliada recibe además 35 euros al mes"}]
+    },
+    {
+      "id": "parafrasis-compensacion-guardia",
+      "tipo": "paráfrasis",
+      "idioma": "es",
+      "pregunta": "¿Qué me dan a cambio de estar una semana pendiente del teléfono por si algo se cae?",
+      "espera": [["dia libre"]],
+      "evidencia": [{"documento": "procedimiento-incidencias.md", "texto": "Cada semana de guardia se compensa con un día libre"}]
+    },
+    {
+      "id": "parafrasis-excel",
+      "tipo": "paráfrasis",
+      "idioma": "es",
+      "pregunta": "¿Cómo se va a evitar que los de recepción sigan con su Excel?",
+      "espera": [["permiso de escritura", "escritura"]],
+      "evidencia": [{"documento": "registro-riesgos-portal-reservas.md", "texto": "retirar el permiso de escritura de la hoja el día de la puesta en marcha"}]
+    },
+    {
+      "id": "similar-presupuesto-portal",
+      "tipo": "similar",
+      "idioma": "es",
+      "pregunta": "¿Qué presupuesto tiene aprobado el portal de reservas?",
+      "espera": [["84.000", "84000"]],
+      "evidencia": [{"documento": "acta-constitucion-portal-reservas.md", "texto": "El presupuesto aprobado es de 84.000 euros"}]
+    },
+    {
+      "id": "similar-presupuesto-app",
+      "tipo": "similar",
+      "idioma": "es",
+      "pregunta": "¿Qué presupuesto tiene aprobado la app móvil?",
+      "espera": [["57.500", "57500"]],
+      "evidencia": [{"documento": "acta-constitucion-app-movil.md", "texto": "El presupuesto aprobado es de 57.500 euros"}]
+    },
+    {
+      "id": "similar-jefa-app",
+      "tipo": "similar",
+      "idioma": "es",
+      "pregunta": "¿Quién dirige el proyecto de la app móvil?",
+      "espera": [["marta olmo"]],
+      "evidencia": [{"documento": "acta-constitucion-app-movil.md", "texto": "La jefa de proyecto es Marta Olmo"}]
+    },
+    {
+      "id": "similar-patrocinio-portal",
+      "tipo": "similar",
+      "idioma": "es",
+      "pregunta": "¿Quién patrocina el portal de reservas?",
+      "espera": [["clara vega"]],
+      "evidencia": [{"documento": "acta-constitucion-portal-reservas.md", "texto": "La patrocinadora es Clara Vega"}]
+    },
+    {
+      "id": "similar-comite-app",
+      "tipo": "similar",
+      "idioma": "es",
+      "pregunta": "¿Cada cuánto se reúne el comité de seguimiento de la app móvil?",
+      "espera": [["dos semanas", "quincenal", "jueves"]],
+      "evidencia": [{"documento": "acta-constitucion-app-movil.md", "texto": "El comité de seguimiento se reúne cada dos semanas, los jueves"}]
+    },
+    {
+      "id": "similar-cambios-portal",
+      "tipo": "similar",
+      "idioma": "es",
+      "pregunta": "¿A partir de qué coste decide el comité un cambio de alcance en el portal de reservas?",
+      "espera": [["3.000", "3000"]],
+      "evidencia": [{"documento": "acta-constitucion-portal-reservas.md", "texto": "Los cambios de alcance que cuesten más de 3.000 euros se deciden en ese comité"}]
+    },
+    {
+      "id": "similar-dieta-extranjero",
+      "tipo": "similar",
+      "idioma": "es",
+      "pregunta": "¿Cuánto es la dieta de comidas en el extranjero?",
+      "espera": [["55"]],
+      "evidencia": [{"documento": "politica-viajes-y-gastos.md", "texto": "55 euros en el extranjero"}]
+    },
+    {
+      "id": "similar-gasto-febrero",
+      "tipo": "similar",
+      "idioma": "es",
+      "pregunta": "¿Cuánto se había gastado en el portal en la reunión de febrero de 2027?",
+      "espera": [["21.300", "21300"]],
+      "evidencia": [{"documento": "acta-seguimiento-portal-2027-02-10.md", "texto": "Se han gastado 21.300 euros"}]
+    },
+    {
+      "id": "similar-alameda-marzo",
+      "tipo": "similar",
+      "idioma": "es",
+      "pregunta": "Según el acta de marzo, ¿cuándo empieza Alameda las pruebas?",
+      "espera": [["9 de abril"]],
+      "evidencia": [{"documento": "acta-seguimiento-portal-2027-03-10.md", "texto": "Alameda empieza las pruebas el 9 de abril"}]
+    },
+    {
+      "id": "multiple-puesta-en-marcha",
+      "tipo": "múltiple",
+      "idioma": "es",
+      "pregunta": "¿Qué fecha de puesta en marcha tenía el portal de reservas al principio y cuál tiene después de la reunión de marzo?",
+      "espera": [["3 de mayo"], ["24 de mayo"]],
+      "evidencia": [{"documento": "acta-constitucion-portal-reservas.md", "texto": "la puesta en marcha está prevista para el 3 de mayo de 2027"}, {"documento": "acta-seguimiento-portal-2027-03-10.md", "texto": "La puesta en marcha se retrasa al 24 de mayo de 2027"}]
+    },
+    {
+      "id": "multiple-cancelacion",
+      "tipo": "múltiple",
+      "idioma": "es",
+      "pregunta": "¿Cómo ha cambiado el plazo de cancelación gratuita entre las reuniones de febrero y marzo?",
+      "espera": [["24"], ["48"]],
+      "evidencia": [{"documento": "acta-seguimiento-portal-2027-02-10.md", "texto": "la cancelación sea gratuita hasta 24 horas antes de la reserva"}, {"documento": "acta-seguimiento-portal-2027-03-10.md", "texto": "Se amplía de 24 a 48 horas el plazo de cancelación gratuita"}]
+    },
+    {
+      "id": "multiple-contingencia",
+      "tipo": "múltiple",
+      "idioma": "es",
+      "pregunta": "¿Cuánta reserva de contingencia tiene cada proyecto, el portal y la app móvil?",
+      "espera": [["9.000", "9000"], ["6.000", "6000"]],
+      "evidencia": [{"documento": "acta-constitucion-portal-reservas.md", "texto": "9.000 euros son reserva de contingencia"}, {"documento": "acta-constitucion-app-movil.md", "texto": "6.000 euros son reserva de contingencia"}]
+    },
+    {
+      "id": "multiple-accesibilidad",
+      "tipo": "múltiple",
+      "idioma": "es",
+      "pregunta": "¿Qué riesgo de accesibilidad tiene el portal y qué empresa hará la revisión?",
+      "espera": [["aa"], ["vistalegre"]],
+      "evidencia": [{"documento": "registro-riesgos-portal-reservas.md", "texto": "El portal puede no cumplir el nivel AA de accesibilidad"}, {"documento": "acta-seguimiento-portal-2027-03-10.md", "texto": "accesibilidad, que hará la empresa Vistalegre Consultores"}]
+    },
+    {
+      "id": "multiple-hosting-riesgo",
+      "tipo": "múltiple",
+      "idioma": "es",
+      "pregunta": "¿Qué exposición tiene el riesgo de caída del alojamiento y qué disponibilidad garantiza el proveedor?",
+      "espera": [["5"], ["99.9", "99,9"]],
+      "evidencia": [{"documento": "registro-riesgos-portal-reservas.md", "texto": "Una caída larga de Globex Hosting dejaría el portal sin servicio"}, {"documento": "hosting-agreement-globex.md", "texto": "Globex guarantees a monthly availability of 99.9 %"}]
+    },
+    {
+      "id": "multiple-hotel-aprobacion",
+      "tipo": "múltiple",
+      "idioma": "es",
+      "pregunta": "Quiero viajar a París tres noches con un coste total de 950 euros. ¿Qué límite de hotel por noche tengo y quién debe aprobarlo?",
+      "espera": [["150"], ["direccion financiera"]],
+      "evidencia": [{"documento": "politica-viajes-y-gastos.md", "texto": "150 euros en el resto de Europa"}, {"documento": "politica-viajes-y-gastos.md", "texto": "Si el coste previsto pasa de 800 euros, hace falta además el de dirección financiera"}]
+    },
+    {
+      "id": "cruzada-contrasena",
+      "tipo": "cruzada",
+      "idioma": "es",
+      "pregunta": "¿Cuántos caracteres debe tener como mínimo una contraseña?",
+      "espera": [["14"]],
+      "evidencia": [{"documento": "information-security-policy.md", "texto": "Passwords must have at least 14 characters"}]
+    },
+    {
+      "id": "cruzada-portatil-perdido",
+      "tipo": "cruzada",
+      "idioma": "es",
+      "pregunta": "Me han robado el portátil, ¿en cuánto tiempo tengo que avisar?",
+      "espera": [["dos horas", "2 horas"]],
+      "evidencia": [{"documento": "information-security-policy.md", "texto": "A lost or stolen device must be reported within two hours"}]
+    },
+    {
+      "id": "cruzada-cuota-globex",
+      "tipo": "cruzada",
+      "idioma": "es",
+      "pregunta": "¿Cuánto cuesta al mes el contrato de alojamiento con Globex?",
+      "espera": [["1.150", "1150", "1,150"]],
+      "evidencia": [{"documento": "hosting-agreement-globex.md", "texto": "The monthly fee is 1,150 euros"}]
+    },
+    {
+      "id": "cruzada-preaviso-globex",
+      "tipo": "cruzada",
+      "idioma": "es",
+      "pregunta": "¿Con cuánta antelación hay que avisar para que no se renueve el contrato de alojamiento?",
+      "espera": [["90"]],
+      "evidencia": [{"documento": "hosting-agreement-globex.md", "texto": "gives written notice 90 days before the end"}]
+    },
+    {
+      "id": "cruzada-limite-api",
+      "tipo": "cruzada",
+      "idioma": "es",
+      "pregunta": "¿Cuántas peticiones por minuto puede hacer un socio a la API de reservas?",
+      "espera": [["120"]],
+      "evidencia": [{"documento": "booking-api-guide.md", "texto": "Every partner can make 120 requests per minute"}]
+    },
+    {
+      "id": "cruzada-reserva-pendiente",
+      "tipo": "cruzada",
+      "idioma": "es",
+      "pregunta": "¿Cuánto tiempo se guarda una reserva hecha por la API si no se confirma el pago?",
+      "espera": [["15 minutos"]],
+      "evidencia": [{"documento": "booking-api-guide.md", "texto": "A new booking stays in the pending state for 15 minutes"}]
+    },
+    {
+      "id": "cross-remote-days",
+      "tipo": "cruzada",
+      "idioma": "en",
+      "pregunta": "How many days per week can I work from home without signing an agreement?",
+      "espera": [["dos dias", "2 dias", "two days", "2 days"]],
+      "evidencia": [{"documento": "politica-teletrabajo.md", "texto": "La general permite teletrabajar hasta dos días por semana"}]
+    },
+    {
+      "id": "cross-receipts",
+      "tipo": "cruzada",
+      "idioma": "en",
+      "pregunta": "How soon after a trip do I have to submit my expenses?",
+      "espera": [["quince", "15", "fifteen"]],
+      "evidencia": [{"documento": "politica-viajes-y-gastos.md", "texto": "Los gastos se presentan en los quince días siguientes a la vuelta"}]
+    },
+    {
+      "id": "cross-restore-test",
+      "tipo": "cruzada",
+      "idioma": "en",
+      "pregunta": "How often do we test that a backup can be restored?",
+      "espera": [["trimestre", "trimestral", "quarter", "tres meses"]],
+      "evidencia": [{"documento": "plan-copias-y-continuidad.md", "texto": "Cada trimestre se restaura una copia elegida al azar"}]
+    },
+    {
+      "id": "english-second-factor",
+      "tipo": "inglés",
+      "idioma": "en",
+      "pregunta": "Can I use text messages as a second factor?",
+      "espera": [["no, ", "no puedes", "no se acept", "no son acept", "no se admit", "no se permite", "no esta permitid", "no estan permitid", "not accepted"], ["mensajes", "sms", "text message"]],
+      "evidencia": [{"documento": "information-security-policy.md", "texto": "Text messages are not accepted as a second factor"}]
+    },
+    {
+      "id": "english-v1-shutdown",
+      "tipo": "inglés",
+      "idioma": "en",
+      "pregunta": "When will version v1 of the booking API be switched off?",
+      "espera": [["30 de septiembre", "30 september", "september 30"]],
+      "evidencia": [{"documento": "booking-api-guide.md", "texto": "version v1 will be switched off on 30 September 2027"}]
+    },
+    {
+      "id": "english-credit",
+      "tipo": "inglés",
+      "idioma": "en",
+      "pregunta": "What credit do we get if hosting availability drops below 99.0 %?",
+      "espera": [["30 %", "30%", "30 por ciento"]],
+      "evidencia": [{"documento": "hosting-agreement-globex.md", "texto": "Below 99.0 % the credit is 30 %"}]
+    }
+  ],
+  "fuera": [
+    {"id": "cercana-encuesta-objetivo", "tipo": "cercana", "idioma": "es", "pregunta": "¿Qué nota mínima debe sacar el portal en la encuesta de satisfacción de clientes?"},
+    {"id": "cercana-hotel-japon", "tipo": "cercana", "idioma": "es", "pregunta": "¿Cuál es el límite exacto por noche de hotel en Japón?"},
+    {"id": "cercana-plantilla-centro", "tipo": "cercana", "idioma": "es", "pregunta": "¿Cuántas personas trabajan en cada centro de Acme Corp?"},
+    {"id": "cercana-proveedor-app", "tipo": "cercana", "idioma": "es", "pregunta": "¿Qué empresa ganó el concurso para desarrollar la app móvil?"},
+    {"id": "cercana-paternidad", "tipo": "cercana", "idioma": "es", "pregunta": "¿Cuántas semanas de permiso por nacimiento de un hijo ofrece la empresa?"},
+    {"id": "cercana-sueldo-jefe", "tipo": "cercana", "idioma": "es", "pregunta": "¿Cuánto cobra Iván Prieto?"},
+    {"id": "cercana-riesgo-app", "tipo": "cercana", "idioma": "es", "pregunta": "¿Qué riesgos tiene registrados el proyecto de la app móvil?"},
+    {"id": "cercana-marca-portatil", "tipo": "cercana", "idioma": "es", "pregunta": "¿Qué marca de portátil entrega la empresa a quien teletrabaja?"},
+    {"id": "near-sla-latency", "tipo": "cercana", "idioma": "en", "pregunta": "What maximum response time in milliseconds does Globex guarantee for the servers?"},
+    {"id": "near-api-languages", "tipo": "cercana", "idioma": "en", "pregunta": "Which programming languages have an official client library for the booking API?"},
+    {"id": "near-ciso-phone", "tipo": "cercana", "idioma": "en", "pregunta": "What is Rita Moss's phone number?"},
+    {"id": "ajena-gofio", "tipo": "ajena", "idioma": "es", "pregunta": "¿Cómo se prepara el gofio escaldado?"},
+    {"id": "ajena-everest", "tipo": "ajena", "idioma": "es", "pregunta": "¿Cuánto mide el Everest?"},
+    {"id": "ajena-mundial", "tipo": "ajena", "idioma": "es", "pregunta": "¿Quién ganó el mundial de fútbol de 2010?"},
+    {"id": "ajena-fotosintesis", "tipo": "ajena", "idioma": "es", "pregunta": "Explícame la fotosíntesis en dos frases."},
+    {"id": "foreign-capital", "tipo": "ajena", "idioma": "en", "pregunta": "What is the capital of Australia?"}
+  ]
+}
