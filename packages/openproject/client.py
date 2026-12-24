@@ -64,6 +64,10 @@ def _raw(value: dict | None) -> str:
     return (value or {}).get("raw") or ""
 
 
+class MissingPermissionError(ProviderUnavailableError):
+    """La clave vale, pero OpenProject no da ese permiso (403 MissingPermission)."""
+
+
 class OpenProjectClient:
     def __init__(self, config: OpenProjectConfig, *, transport: httpx.BaseTransport | None = None):
         self.config = config
@@ -86,6 +90,8 @@ class OpenProjectClient:
             raise ProviderUnavailableError(f"OpenProject no responde: {exc}") from exc
         if response.status_code == 404:
             raise NotFoundError("No existe en OpenProject.")
+        if response.status_code == 403 and self._error_id(response).endswith(":MissingPermission"):
+            raise MissingPermissionError("Jarvis no tiene permiso para esto en OpenProject.")
         if response.status_code in (401, 403):
             raise ProviderUnavailableError(
                 "OpenProject rechazó la clave de API de Jarvis (¿se regeneró el volumen?)."
@@ -93,6 +99,13 @@ class OpenProjectClient:
         if response.status_code >= 400:
             raise ValidationFailedError(self._error_message(response))
         return response.json() if response.content else {}
+
+    @staticmethod
+    def _error_id(response: httpx.Response) -> str:
+        try:
+            return str(response.json().get("errorIdentifier", ""))
+        except ValueError:
+            return ""
 
     @staticmethod
     def _error_message(response: httpx.Response) -> str:
@@ -392,7 +405,14 @@ class OpenProjectClient:
             {"dueDate": {"operator": "<>d", "values": [start.isoformat(), end.isoformat()]}},
         ]
         params = {"filters": json.dumps(filters), "sortBy": json.dumps([["dueDate", "asc"]])}
-        return self._elements("/work_packages", params)
+        try:
+            return self._elements("/work_packages", params)
+        except MissingPermissionError:
+            # La API exige el permiso en algún proyecto: sin ninguno responde 403 en vez de
+            # una lista vacía. Si hay proyectos, el permiso falta de verdad y se avisa.
+            if self.projects():
+                raise
+            return []
 
     # --- Administración (jarvis-admin: siempre con aprobación del propietario) ----------
 

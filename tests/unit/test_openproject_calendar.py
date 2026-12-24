@@ -144,6 +144,38 @@ def test_view_lists_meetings_in_range_and_due_work(op, fake):
     assert filters
 
 
+def _without_work_package_permission(fake: FakeOpenProject, projects: list[dict]):
+    """OpenProject cuando la clave no ve paquetes de trabajo en ningún proyecto."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/v3/work_packages":
+            error = "urn:openproject-org:api:v3:errors:MissingPermission"
+            return httpx.Response(403, json={"_type": "Error", "errorIdentifier": error})
+        if request.url.path == "/api/v3/projects":
+            return httpx.Response(200, json=_collection(projects))
+        return fake(request)
+
+    return OpenProjectClient(CONFIG, transport=httpx.MockTransport(handler))
+
+
+def _view(op: OpenProjectClient) -> list[dict]:
+    return asyncio.run(
+        op_calendar.get_calendar_view(
+            CONFIG, "2026-09-21T00:00:00", "2026-09-28T00:00:00", timezone=TZ, client=op
+        )
+    )
+
+
+def test_view_without_projects_is_empty_instead_of_503(fake):
+    fake.meetings = []
+    assert _view(_without_work_package_permission(fake, projects=[])) == []
+
+
+def test_view_still_fails_if_there_are_projects_without_permission(fake):
+    with pytest.raises(ProviderUnavailableError, match="permiso"):
+        _view(_without_work_package_permission(fake, projects=PROJECTS))
+
+
 def test_create_event_invites_users_and_returns_externals(op, fake):
     result = asyncio.run(
         op_calendar.create_event(
