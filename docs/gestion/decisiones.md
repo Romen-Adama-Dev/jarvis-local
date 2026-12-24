@@ -24,6 +24,7 @@ la anterior.
 | 014 | 01-10-2026 | Teams y la web pública de demo fuera del alcance; Telegram es el único canal | Canal `@openclaw/msteams` (exige Azure Bot y un endpoint público) | Vigente | [ROADMAP.md](../ROADMAP.md), fases 5 y 5.1; commit `cef076a` |
 | 015 | 01-10-2026 | Traducción de la consulta al inglés con el propio modelo y un glosario (39/39 términos) | Traductor dedicado (TranslateGemma, Opus-MT) y reranker multilingüe jina | Vigente | [BENCHMARKS.md](../BENCHMARKS.md); [GLOSARIO.md](../GLOSARIO.md); PR #30 |
 | 016 | 24-12-2026 | Evaluar el RAG con documentos ficticios versionados, métricas deterministas propias y un segundo modelo local como juez solo para la fidelidad | Ampliar el benchmark del PMBOK, que nadie más puede repetir por derechos de autor; una biblioteca de evaluación como RAGAS, que añade dependencias y mide casi todo con un modelo | Vigente | [EVALUACION-RAG.md](../EVALUACION-RAG.md); `scripts/benchmark-rag` |
+| 017 | 24-12-2026 | El modelo dice si tenía evidencia en la última línea de la respuesta, y el orquestador la lee y la retira | Pedirlo al principio, como hasta ahora, que le obligaba a decidir antes de escribir la respuesta; reinterpretar solo la salida, que no separa una abstención que cita el tema de una respuesta con dudas; una segunda llamada que lo compruebe, más lenta | Vigente | [EVALUACION-RAG.md](../EVALUACION-RAG.md#corrección-de-las-abstenciones-indebidas); `packages/rag/orchestrator.py` |
 
 ## English summary
 

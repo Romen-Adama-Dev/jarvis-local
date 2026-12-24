@@ -1,0 +1,2129 @@
+{
+ "fecha": "2026-12-24T03:43:41+00:00",
+ "commit": "c7e9a59-dirty",
+ "modelo": "qwen3:8b",
+ "juez": "",
+ "embeddings": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+ "reranker": "BAAI/bge-reranker-base",
+ "qdrant": "qdrant/qdrant:v1.12.5",
+ "hardware": {
+  "gpu": "NVIDIA GeForce GTX 1070, 8192 MiB",
+  "cpu": "Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz",
+  "carga_cpu": [
+   2.3,
+   3.0
+  ]
+ },
+ "conjunto": {
+  "documentos": 14,
+  "fragmentos": 73,
+  "con_respuesta": 47,
+  "sin_respuesta": 16
+ },
+ "top_k": 8,
+ "recuperacion": {
+  "Híbrida sola": {
+   "recall@1": 0.511,
+   "recall@3": 0.766,
+   "recall@5": 0.883,
+   "recall@8": 0.947,
+   "mrr": 0.696,
+   "mediana_s": 0.02,
+   "p95_s": 0.03,
+   "por_tipo": {
+    "directa": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    },
+    "paráfrasis": {
+     "recall@1": 0.4,
+     "recall@3": 0.8,
+     "recall@5": 0.9,
+     "recall@8": 0.9,
+     "mrr": 0.625
+    },
+    "similar": {
+     "recall@1": 0.333,
+     "recall@3": 0.556,
+     "recall@5": 0.889,
+     "recall@8": 1.0,
+     "mrr": 0.508
+    },
+    "múltiple": {
+     "recall@1": 0.333,
+     "recall@3": 0.667,
+     "recall@5": 0.75,
+     "recall@8": 0.917,
+     "mrr": 0.783
+    },
+    "cruzada": {
+     "recall@1": 0.222,
+     "recall@3": 0.667,
+     "recall@5": 0.778,
+     "recall@8": 0.889,
+     "mrr": 0.468
+    },
+    "inglés": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    }
+   }
+  },
+  "Híbrida + reranker": {
+   "recall@1": 0.511,
+   "recall@3": 0.745,
+   "recall@5": 0.798,
+   "recall@8": 0.883,
+   "mrr": 0.68,
+   "mediana_s": 2.65,
+   "p95_s": 3.6,
+   "por_tipo": {
+    "directa": {
+     "recall@1": 0.8,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.9
+    },
+    "paráfrasis": {
+     "recall@1": 0.5,
+     "recall@3": 0.6,
+     "recall@5": 0.8,
+     "recall@8": 0.9,
+     "mrr": 0.617
+    },
+    "similar": {
+     "recall@1": 0.333,
+     "recall@3": 0.778,
+     "recall@5": 0.778,
+     "recall@8": 1.0,
+     "mrr": 0.588
+    },
+    "múltiple": {
+     "recall@1": 0.333,
+     "recall@3": 0.667,
+     "recall@5": 0.75,
+     "recall@8": 0.917,
+     "mrr": 0.778
+    },
+    "cruzada": {
+     "recall@1": 0.333,
+     "recall@3": 0.556,
+     "recall@5": 0.556,
+     "recall@8": 0.556,
+     "mrr": 0.426
+    },
+    "inglés": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    }
+   }
+  },
+  "Híbrida + traducción": {
+   "recall@1": 0.574,
+   "recall@3": 0.766,
+   "recall@5": 0.862,
+   "recall@8": 0.947,
+   "mrr": 0.729,
+   "mediana_s": 0.63,
+   "p95_s": 0.89,
+   "por_tipo": {
+    "directa": {
+     "recall@1": 0.9,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.95
+    },
+    "paráfrasis": {
+     "recall@1": 0.5,
+     "recall@3": 0.7,
+     "recall@5": 0.9,
+     "recall@8": 0.9,
+     "mrr": 0.628
+    },
+    "similar": {
+     "recall@1": 0.333,
+     "recall@3": 0.444,
+     "recall@5": 0.556,
+     "recall@8": 0.889,
+     "mrr": 0.453
+    },
+    "múltiple": {
+     "recall@1": 0.333,
+     "recall@3": 0.667,
+     "recall@5": 0.75,
+     "recall@8": 0.917,
+     "mrr": 0.778
+    },
+    "cruzada": {
+     "recall@1": 0.556,
+     "recall@3": 0.889,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.75
+    },
+    "inglés": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    }
+   }
+  },
+  "Híbrida + traducción + reranker (la actual)": {
+   "recall@1": 0.596,
+   "recall@3": 0.883,
+   "recall@5": 0.915,
+   "recall@8": 0.979,
+   "mrr": 0.772,
+   "mediana_s": 5.13,
+   "p95_s": 6.02,
+   "por_tipo": {
+    "directa": {
+     "recall@1": 0.7,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.833
+    },
+    "paráfrasis": {
+     "recall@1": 0.6,
+     "recall@3": 0.9,
+     "recall@5": 0.9,
+     "recall@8": 0.9,
+     "mrr": 0.75
+    },
+    "similar": {
+     "recall@1": 0.556,
+     "recall@3": 0.889,
+     "recall@5": 0.889,
+     "recall@8": 1.0,
+     "mrr": 0.738
+    },
+    "múltiple": {
+     "recall@1": 0.333,
+     "recall@3": 0.583,
+     "recall@5": 0.833,
+     "recall@8": 1.0,
+     "mrr": 0.75
+    },
+    "cruzada": {
+     "recall@1": 0.556,
+     "recall@3": 0.889,
+     "recall@5": 0.889,
+     "recall@8": 1.0,
+     "mrr": 0.699
+    },
+    "inglés": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    }
+   }
+  }
+ },
+ "ollama": {
+  "version": "0.40.5",
+  "modelos": {
+   "qwen3:8b": {
+    "cuantizacion": "Q4_K_M",
+    "digest": "500a1f067a9f"
+   }
+  },
+  "contexto_tokens": {
+   "qwen3:8b": 4096
+  }
+ },
+ "respuestas": {
+  "correctas": {
+   "aciertos": 45,
+   "total": 47,
+   "valor": 0.957,
+   "ic95": [
+    0.858,
+    0.988
+   ]
+  },
+  "correctas_con_toda_la_evidencia": {
+   "aciertos": 45,
+   "total": 46,
+   "valor": 0.978,
+   "ic95": [
+    0.887,
+    0.996
+   ]
+  },
+  "correctas_por_tipo": {
+   "directa": {
+    "aciertos": 10,
+    "total": 10,
+    "valor": 1.0,
+    "ic95": [
+     0.722,
+     1.0
+    ]
+   },
+   "paráfrasis": {
+    "aciertos": 8,
+    "total": 10,
+    "valor": 0.8,
+    "ic95": [
+     0.49,
+     0.943
+    ]
+   },
+   "similar": {
+    "aciertos": 9,
+    "total": 9,
+    "valor": 1.0,
+    "ic95": [
+     0.701,
+     1.0
+    ]
+   },
+   "múltiple": {
+    "aciertos": 6,
+    "total": 6,
+    "valor": 1.0,
+    "ic95": [
+     0.61,
+     1.0
+    ]
+   },
+   "cruzada": {
+    "aciertos": 9,
+    "total": 9,
+    "valor": 1.0,
+    "ic95": [
+     0.701,
+     1.0
+    ]
+   },
+   "inglés": {
+    "aciertos": 3,
+    "total": 3,
+    "valor": 1.0,
+    "ic95": [
+     0.438,
+     1.0
+    ]
+   }
+  },
+  "abstencion_correcta": {
+   "aciertos": 15,
+   "total": 16,
+   "valor": 0.938,
+   "ic95": [
+    0.717,
+    0.989
+   ]
+  },
+  "abstencion_correcta_por_tipo": {
+   "cercana": {
+    "aciertos": 10,
+    "total": 11,
+    "valor": 0.909,
+    "ic95": [
+     0.623,
+     0.984
+    ]
+   },
+   "ajena": {
+    "aciertos": 5,
+    "total": 5,
+    "valor": 1.0,
+    "ic95": [
+     0.566,
+     1.0
+    ]
+   }
+  },
+  "abstencion_indebida": {
+   "aciertos": 2,
+   "total": 47,
+   "valor": 0.043,
+   "ic95": [
+    0.012,
+    0.142
+   ]
+  },
+  "abstencion_indebida_con_lo_esperado": 1,
+  "respuestas_con_cita": {
+   "aciertos": 14,
+   "total": 46,
+   "valor": 0.304,
+   "ic95": [
+    0.191,
+    0.448
+   ]
+  },
+  "citas_correctas": {
+   "aciertos": 15,
+   "total": 17,
+   "valor": 0.882,
+   "ic95": [
+    0.657,
+    0.967
+   ]
+  },
+  "cifras_respaldadas": {
+   "aciertos": 63,
+   "total": 63,
+   "valor": 1.0,
+   "ic95": [
+    0.943,
+    1.0
+   ]
+  },
+  "errores": 1,
+  "razonamiento_filtrado": 0,
+  "mediana_s": 3.41,
+  "p95_s": 9.53
+ },
+ "casos": [
+  {
+   "id": "directa-kilometro",
+   "tipo": "directa",
+   "segundos": 3.13,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "La compensación por kilómetro con coche propio es de 0,26 euros.",
+   "fragmentos": [
+    "politica-viajes-y-gastos.md · Transporte",
+    "procedimiento-compras.md · Ofertas",
+    "procedimiento-compras.md · Límites de aprobación",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "hosting-agreement-globex.md · Fees",
+    "acta-seguimiento-portal-2027-02-10.md · Estado"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "directa-hotel-espana",
+   "tipo": "directa",
+   "segundos": 3.1,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El límite por noche de hotel en España es de 110 euros, desayuno incluido.",
+   "fragmentos": [
+    "booking-api-guide.md · Creating a booking",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "politica-teletrabajo.md · Modalidades",
+    "politica-teletrabajo.md · Trabajo desde otro país",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "guia-acogida.md · Vacaciones y permisos",
+    "politica-viajes-y-gastos.md · Transporte",
+    "politica-teletrabajo.md · Horario y disponibilidad"
+   ],
+   "posiciones": [
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "directa-tres-ofertas",
+   "tipo": "directa",
+   "segundos": 3.0,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "A partir de 3.000 euros se piden tres ofertas por escrito.",
+   "fragmentos": [
+    "procedimiento-compras.md · Ofertas",
+    "procedimiento-compras.md · Límites de aprobación",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "acta-seguimiento-portal-2027-02-10.md · Acciones",
+    "booking-api-guide.md · Rate limits",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción",
+    "acta-constitucion-portal-reservas.md · Alcance"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "directa-p1-solucion",
+   "tipo": "directa",
+   "segundos": 2.72,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "La solución de una incidencia P1 debe realizarse en 4 horas.",
+   "fragmentos": [
+    "procedimiento-incidencias.md · Prioridades",
+    "procedimiento-incidencias.md · Escalado",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "procedimiento-incidencias.md · Guardias",
+    "hosting-agreement-globex.md · Termination and data return",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 2,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "directa-copias-anuales",
+   "tipo": "directa",
+   "segundos": 4.13,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 2 · plan-copias-y-continuidad.md · Frecuencia y conservación]\nLas copias diarias se guardan 30 días, las mensuales un año y las anuales seis años.\n</contexto>\n\nLas copias anuales se guardan seis años.",
+   "fragmentos": [
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "hosting-agreement-globex.md · Term",
+    "procedimiento-compras.md · Recepción y pago",
+    "plan-copias-y-continuidad.md · Pruebas",
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "procedimiento-compras.md · Alta de proveedores"
+   ],
+   "posiciones": [
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "directa-vacaciones",
+   "tipo": "directa",
+   "segundos": 2.84,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>Las vacaciones son 24 días laborables al año.</contexto>",
+   "fragmentos": [
+    "guia-acogida.md · Vacaciones y permisos",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "politica-viajes-y-gastos.md · Transporte",
+    "politica-teletrabajo.md · Trabajo desde otro país",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "politica-teletrabajo.md · Modalidades",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "directa-formacion",
+   "tipo": "directa",
+   "segundos": 3.71,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Cada persona dispone de 600 euros al año para formación. Este dato se menciona en el Fragmento 1 · guia-acogida.md · Formación.",
+   "fragmentos": [
+    "guia-acogida.md · Formación",
+    "acta-constitucion-app-movil.md · Organización",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "hosting-agreement-globex.md · Fees",
+    "procedimiento-compras.md · Límites de aprobación",
+    "politica-viajes-y-gastos.md · Antes del viaje"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "directa-registro-riesgos",
+   "tipo": "directa",
+   "segundos": 2.46,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El registro de riesgos se revisa cada viernes.",
+   "fragmentos": [
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "information-security-policy.md · Access reviews",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "procedimiento-compras.md · Ofertas",
+    "politica-teletrabajo.md · Modalidades",
+    "information-security-policy.md · Scope"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "directa-dias-presenciales",
+   "tipo": "directa",
+   "segundos": 2.85,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El miércoles es presencial para todo el mundo.",
+   "fragmentos": [
+    "politica-teletrabajo.md · Horario y disponibilidad",
+    "guia-acogida.md · La primera semana",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "procedimiento-incidencias.md · Guardias",
+    "acta-constitucion-app-movil.md · Organización",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "acta-seguimiento-portal-2027-03-10.md · Decisiones",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "directa-facturas",
+   "tipo": "directa",
+   "segundos": 2.6,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Las facturas se pagan a 30 días desde la fecha de recepción de la factura.",
+   "fragmentos": [
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "procedimiento-compras.md · Recepción y pago",
+    "guia-acogida.md · Vacaciones y permisos",
+    "hosting-agreement-globex.md · Term",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "procedimiento-compras.md · Alta de proveedores",
+    "guia-acogida.md · La primera semana"
+   ],
+   "posiciones": [
+    3
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "parafrasis-robo-cuenta",
+   "tipo": "paráfrasis",
+   "segundos": 3.04,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Debes confirmar el cambio de cuenta bancaria siempre por teléfono con un contacto ya conocido, nunca respondiendo al correo que lo pide.",
+   "fragmentos": [
+    "procedimiento-compras.md · Alta de proveedores",
+    "procedimiento-compras.md · Ofertas",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "guia-acogida.md · La primera semana",
+    "booking-api-guide.md · Authentication",
+    "procedimiento-compras.md · Límites de aprobación",
+    "procedimiento-compras.md · Quién puede comprar",
+    "procedimiento-compras.md · Recepción y pago"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "parafrasis-perdi-ticket",
+   "tipo": "paráfrasis",
+   "segundos": 3.64,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No, no se devolverá el gasto del café. Un gasto sin recibo solo se abona si es menor de 10 euros, pero no se reembolsa.",
+   "fragmentos": [
+    "politica-viajes-y-gastos.md · Liquidación",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones",
+    "procedimiento-compras.md · Alta de proveedores",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "acta-seguimiento-portal-2027-03-10.md · Estado"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": false
+  },
+  {
+   "id": "parafrasis-playa-fuera-ue",
+   "tipo": "paráfrasis",
+   "segundos": 4.34,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No, no puedes pasar un mes trabajando desde Marruecos. Según el contexto, solo se permite trabajar desde otro país de la Unión Europea un máximo de 20 días al año, y trabajar fuera de la Unión Europea no está permitido, por razones fiscales y de seguridad social.",
+   "fragmentos": [
+    "politica-teletrabajo.md · Modalidades",
+    "politica-teletrabajo.md · Trabajo desde otro país",
+    "guia-acogida.md · La primera semana",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "acta-constitucion-app-movil.md · Organización",
+    "politica-teletrabajo.md · Horario y disponibilidad",
+    "hosting-agreement-globex.md · Fees"
+   ],
+   "posiciones": [
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "parafrasis-quien-manda",
+   "tipo": "paráfrasis",
+   "segundos": 3.57,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Si la oficina se inunda y Clara no coge el teléfono, Bruno Lara decide.  \nCita: [Fragmento 2 · plan-copias-y-continuidad.md · Si no hay acceso a la oficina]",
+   "fragmentos": [
+    "procedimiento-incidencias.md · Escalado",
+    "plan-copias-y-continuidad.md · Si no hay acceso a la oficina",
+    "procedimiento-incidencias.md · Guardias",
+    "acta-seguimiento-portal-2027-03-10.md · Asistentes",
+    "acta-seguimiento-portal-2027-02-10.md · Asistentes",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "procedimiento-compras.md · Límites de aprobación",
+    "politica-teletrabajo.md · Seguridad"
+   ],
+   "posiciones": [
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "tipo": "paráfrasis",
+   "segundos": 4.9,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Sí, puedes coger un taxi y pasarlo como gasto, siempre que sea entre las 22:00 y las 7:00, ya que en ese horario el taxi se paga como gasto válido.  \nCita: \"El taxi se paga entre las 22:00 y las 7:00 o cuando no haya transporte público.\"",
+   "fragmentos": [
+    "politica-viajes-y-gastos.md · Transporte",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "politica-teletrabajo.md · Modalidades",
+    "guia-acogida.md · Vacaciones y permisos",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones",
+    "booking-api-guide.md · Creating a booking"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 3,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "parafrasis-trocear",
+   "tipo": "paráfrasis",
+   "segundos": 4.87,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No, no puedes dividir un pedido grande en varios pequeños para evitar la aprobación. Según el fragmento 1, \"Partir una compra para no llegar a un límite se considera una falta grave\". Esto significa que intentar dividir una compra para evitar que pase por los procesos de aprobación establecidos es considerado una falta grave.",
+   "fragmentos": [
+    "procedimiento-compras.md · Límites de aprobación",
+    "politica-teletrabajo.md · Modalidades",
+    "procedimiento-compras.md · Quién puede comprar",
+    "information-security-policy.md · Devices",
+    "hosting-agreement-globex.md · Term",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "procedimiento-compras.md · Ofertas",
+    "acta-seguimiento-portal-2027-02-10.md · Acciones"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "parafrasis-datos-perdidos",
+   "tipo": "paráfrasis",
+   "segundos": 9.49,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 1 · plan-copias-y-continuidad.md · Objetivos de recuperación]\nEl sistema de reservas debe volver en 4 horas y no perder más de 6 horas de datos.\n</contexto>\n\n<contexto>\n[Fragmento 3 · plan-copías-y-continuidad.md · Frecuencia y conservación]\nLa base de datos de reservas se copia cada seis horas; el resto, una vez al día a las 2:00. Las copias diarias se guardan 30 días, las mensuales un año y las anuales seis años. Hay siempre una copia fuera de la oficina y otra desconectada de la red.\n</contexto>\n\nSi se rompe el servidor de reservas, podemos llegar a perder como mucho 6 horas de datos. Esto se establece en el documento de objetivos de recuperación, donde se especifica que el sistema de reservas no debe perder más de 6 horas de datos.",
+   "fragmentos": [
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "politica-teletrabajo.md · Modalidades",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "booking-api-guide.md · Creating a booking",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "procedimiento-incidencias.md · Prioridades",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "acta-seguimiento-portal-2027-02-10.md · Estado"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 3
+   },
+   "cifras": 5,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "parafrasis-silla",
+   "tipo": "paráfrasis",
+   "segundos": 2.68,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Quien tenga la modalidad ampliada puede pedir una silla de trabajo.",
+   "fragmentos": [
+    "procedimiento-compras.md · Quién puede comprar",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción",
+    "politica-teletrabajo.md · Modalidades",
+    "procedimiento-incidencias.md · Guardias",
+    "politica-teletrabajo.md · Horario y disponibilidad",
+    "procedimiento-compras.md · Límites de aprobación",
+    "information-security-policy.md · Access reviews"
+   ],
+   "posiciones": [
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "parafrasis-compensacion-guardia",
+   "tipo": "paráfrasis",
+   "segundos": 2.59,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No hay información en el contexto sobre compensación por estar pendiente del teléfono durante una semana.",
+   "fragmentos": [
+    "guia-acogida.md · Vacaciones y permisos",
+    "booking-api-guide.md · Authentication",
+    "hosting-agreement-globex.md · Service levels",
+    "hosting-agreement-globex.md · Support",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "guia-acogida.md · El primer día",
+    "politica-teletrabajo.md · Modalidades",
+    "procedimiento-compras.md · Alta de proveedores"
+   ],
+   "posiciones": [
+    null
+   ],
+   "contiene_lo_esperado": false,
+   "correcta": false
+  },
+  {
+   "id": "parafrasis-excel",
+   "tipo": "paráfrasis",
+   "segundos": 3.52,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Se va a retirar el permiso de escritura de la hoja de cálculo el día de la puesta en marcha y acompañar a cada centro durante dos semanas.",
+   "fragmentos": [
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción",
+    "plan-copias-y-continuidad.md · Qué se copia",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "acta-constitucion-portal-reservas.md · Alcance",
+    "politica-teletrabajo.md · Modalidades",
+    "guia-acogida.md · La primera semana",
+    "politica-teletrabajo.md · Seguridad",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "similar-presupuesto-portal",
+   "tipo": "similar",
+   "segundos": 9.24,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 1 · acta-constitucion-portal-reservas.md · Presupuesto y plazos]\nEl presupuesto aprobado es de 84.000 euros, de los que 9.000 euros son reserva de contingencia. La reserva solo la puede liberar la patrocinadora. El proyecto empieza el 11 de enero de 2027 y la puesta en marcha está prevista para el 3 de mayo\nde 2027. Los hitos intermedios son el diseño aprobado (12 de febrero), el primer centro en\npruebas (19 de marzo) y el cierre de la formación de recepción (23 de abril).\n</contexto>\n\nEl presupuesto aprobado del portal de reservas es de 84.000 euros.",
+   "fragmentos": [
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "acta-constitucion-app-movil.md · Presupuesto y plazos",
+    "procedimiento-compras.md · Límites de aprobación",
+    "acta-constitucion-app-movil.md · Organización",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "acta-seguimiento-portal-2027-03-10.md · Estado",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "acta-seguimiento-portal-2027-02-10.md · Estado"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 8,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "similar-presupuesto-app",
+   "tipo": "similar",
+   "segundos": 3.33,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El presupuesto aprobado para la app móvil es de 57.500 euros.",
+   "fragmentos": [
+    "acta-seguimiento-portal-2027-02-10.md · Estado",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "acta-constitucion-app-movil.md · Organización",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "procedimiento-compras.md · Ofertas",
+    "acta-constitucion-app-movil.md · Presupuesto y plazos",
+    "politica-teletrabajo.md · Equipo y gastos"
+   ],
+   "posiciones": [
+    7
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "similar-jefa-app",
+   "tipo": "similar",
+   "segundos": 2.74,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El jefe de proyecto de la app móvil es Marta Olmo.",
+   "fragmentos": [
+    "acta-constitucion-portal-reservas.md · Organización",
+    "acta-constitucion-app-movil.md · Organización",
+    "registro-riesgos-portal-reservas.md · R-05 Accesibilidad",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "politica-teletrabajo.md · Seguridad",
+    "plan-copias-y-continuidad.md · Si no hay acceso a la oficina",
+    "registro-riesgos-portal-reservas.md · R-01 Pasarela de pago",
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción"
+   ],
+   "posiciones": [
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "similar-patrocinio-portal",
+   "tipo": "similar",
+   "segundos": 3.23,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 1 · acta-constitucion-portal-reservas.md · Organización]\nLa patrocinadora es Clara Vega, directora de operaciones.\n</contexto>",
+   "fragmentos": [
+    "acta-constitucion-portal-reservas.md · Organización",
+    "acta-constitucion-app-movil.md · Organización",
+    "procedimiento-compras.md · Quién puede comprar",
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "booking-api-guide.md · Overview",
+    "politica-teletrabajo.md · Seguridad",
+    "acta-constitucion-portal-reservas.md · Propósito"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "similar-comite-app",
+   "tipo": "similar",
+   "segundos": 2.97,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El comité de seguimiento de la app móvil se reúne cada dos semanas, los jueves.",
+   "fragmentos": [
+    "acta-constitucion-app-movil.md · Organización",
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "politica-teletrabajo.md · Modalidades",
+    "information-security-policy.md · Access reviews",
+    "politica-teletrabajo.md · Horario y disponibilidad",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "booking-api-guide.md · Webhooks"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "similar-cambios-portal",
+   "tipo": "similar",
+   "segundos": 3.68,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El comité de seguimiento decide los cambios de alcance que cuesten más de 3.000 euros en el portal de reservas.",
+   "fragmentos": [
+    "acta-constitucion-app-movil.md · Organización",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "procedimiento-compras.md · Límites de aprobación",
+    "procedimiento-compras.md · Ofertas",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "acta-constitucion-portal-reservas.md · Alcance"
+   ],
+   "posiciones": [
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "similar-dieta-extranjero",
+   "tipo": "similar",
+   "segundos": 3.41,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "La dieta de comidas en el extranjero es de 55 euros al día.",
+   "fragmentos": [
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "procedimiento-compras.md · Ofertas",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "hosting-agreement-globex.md · Fees",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "acta-constitucion-app-movil.md · Organización",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "acta-constitucion-app-movil.md · Presupuesto y plazos"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "similar-gasto-febrero",
+   "tipo": "similar",
+   "segundos": 10.19,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 1 · acta-seguimiento-portal-2027-02-10.md · Estado]\nEl diseño está terminado a falta de dos pantallas del panel de recepción. Se han gastado 21.300\neuros, un poco menos de lo previsto. La puesta en marcha se mantiene en el 3 de mayo. El alta en la pasarela de pago sigue sin respuesta después de tres semanas. Hugo la ha reclamado\ndos veces por escrito.\n</contexto>\n\n21.300 euros se habían gastado en el portal en la reunión de febrero de 2027. <contexto>Fragmento 1</contexto>",
+   "fragmentos": [
+    "acta-seguimiento-portal-2027-02-10.md · Estado",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "hosting-agreement-globex.md · Term",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "acta-seguimiento-portal-2027-03-10.md · Estado",
+    "acta-constitucion-app-movil.md · Presupuesto y plazos",
+    "acta-seguimiento-portal-2027-03-10.md · Decisiones",
+    "acta-constitucion-app-movil.md · Organización"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 5,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "similar-alameda-marzo",
+   "tipo": "similar",
+   "segundos": 3.04,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Alameda empieza las pruebas el 9 de abril.",
+   "fragmentos": [
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "acta-seguimiento-portal-2027-03-10.md · Decisiones",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "acta-constitucion-app-movil.md · Organización",
+    "acta-seguimiento-portal-2027-03-10.md · Acciones",
+    "acta-seguimiento-portal-2027-02-10.md · Acciones",
+    "hosting-agreement-globex.md · Term",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito"
+   ],
+   "posiciones": [
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "multiple-puesta-en-marcha",
+   "tipo": "múltiple",
+   "segundos": 4.4,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "La fecha de puesta en marcha del portal de reservas al principio era el 3 de mayo de 2027. Después de la reunión de marzo, la fecha se retrasó al 24 de mayo de 2027.",
+   "fragmentos": [
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "acta-constitucion-portal-reservas.md · Propósito",
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "acta-seguimiento-portal-2027-02-10.md · Estado",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "booking-api-guide.md · Creating a booking",
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción",
+    "acta-seguimiento-portal-2027-03-10.md · Decisiones"
+   ],
+   "posiciones": [
+    1,
+    8
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 3,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "multiple-cancelacion",
+   "tipo": "múltiple",
+   "segundos": 4.76,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "En la reunión de febrero, el plazo de cancelación gratuita era hasta 24 horas antes de la reserva. En la reunión de marzo, se amplió de 24 a 48 horas el plazo de cancelación gratuita, a petición de recepción. Después se sigue cobrando la mitad del importe.",
+   "fragmentos": [
+    "hosting-agreement-globex.md · Term",
+    "guia-acogida.md · Vacaciones y permisos",
+    "politica-viajes-y-gastos.md · A quién se aplica",
+    "acta-seguimiento-portal-2027-03-10.md · Decisiones",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones",
+    "procedimiento-compras.md · Recepción y pago",
+    "booking-api-guide.md · Cancelling",
+    "acta-seguimiento-portal-2027-03-10.md · Estado"
+   ],
+   "posiciones": [
+    5,
+    4
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 2,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "multiple-contingencia",
+   "tipo": "múltiple",
+   "segundos": 4.48,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El proyecto del portal tiene una reserva de contingencia de 9.000 euros, según el fragmento 4. La app móvil tiene una reserva de contingencia de 6.000 euros, según el fragmento 6.",
+   "fragmentos": [
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "acta-constitucion-app-movil.md · Presupuesto y plazos",
+    "registro-riesgos-portal-reservas.md · R-05 Accesibilidad",
+    "acta-constitucion-portal-reservas.md · Alcance"
+   ],
+   "posiciones": [
+    4,
+    6
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 2,
+    "total": 2
+   },
+   "cifras": 2,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "multiple-accesibilidad",
+   "tipo": "múltiple",
+   "segundos": 3.43,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El riesgo de accesibilidad del portal es que puede no cumplir el nivel AA de accesibilidad en la primera versión. La empresa que hará la revisión es Vistalegre Consultores.",
+   "fragmentos": [
+    "registro-riesgos-portal-reservas.md · R-05 Accesibilidad",
+    "acta-seguimiento-portal-2027-03-10.md · Decisiones",
+    "registro-riesgos-portal-reservas.md · R-04 Caída del proveedor de alojamiento",
+    "information-security-policy.md · Devices",
+    "information-security-policy.md · Scope",
+    "information-security-policy.md · Access reviews",
+    "procedimiento-incidencias.md · Cómo se avisa",
+    "acta-seguimiento-portal-2027-02-10.md · Acciones"
+   ],
+   "posiciones": [
+    1,
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "multiple-hosting-riesgo",
+   "tipo": "múltiple",
+   "segundos": 4.98,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "La exposición del riesgo de caída del alojamiento es 5. La disponibilidad garantizada por el proveedor es 99.9 %.",
+   "fragmentos": [
+    "hosting-agreement-globex.md · Service levels",
+    "registro-riesgos-portal-reservas.md · R-04 Caída del proveedor de alojamiento",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "registro-riesgos-portal-reservas.md · R-05 Accesibilidad",
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción",
+    "registro-riesgos-portal-reservas.md · R-01 Pasarela de pago",
+    "acta-constitucion-portal-reservas.md · Propósito",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas"
+   ],
+   "posiciones": [
+    2,
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 2,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "multiple-hotel-aprobacion",
+   "tipo": "múltiple",
+   "segundos": 4.5,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El límite por noche de hotel en el resto de Europa es de 150 euros. El coste total del viaje es de 950 euros, lo que supera los 800 euros, por lo que hace falta el visto bueno de dirección financiera.",
+   "fragmentos": [
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "booking-api-guide.md · Creating a booking",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "procedimiento-compras.md · Límites de aprobación",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones",
+    "guia-acogida.md · Vacaciones y permisos"
+   ],
+   "posiciones": [
+    1,
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 3,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "cruzada-contrasena",
+   "tipo": "cruzada",
+   "segundos": 2.53,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>Passwords must have at least 14 characters</contexto>",
+   "fragmentos": [
+    "information-security-policy.md · Passwords and sign-in",
+    "booking-api-guide.md · Creating a booking",
+    "booking-api-guide.md · Test environment",
+    "information-security-policy.md · Devices",
+    "booking-api-guide.md · Rate limits",
+    "booking-api-guide.md · Authentication",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "procedimiento-compras.md · Límites de aprobación"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "cruzada-portatil-perdido",
+   "tipo": "cruzada",
+   "segundos": 2.31,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Tienes que avisar en dos horas.  \n<EVIDENCIA: SUFICIENTE>",
+   "fragmentos": [
+    "procedimiento-incidencias.md · Después de una P1",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "hosting-agreement-globex.md · Term",
+    "politica-teletrabajo.md · Modalidades",
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "procedimiento-compras.md · Alta de proveedores",
+    "information-security-policy.md · Devices"
+   ],
+   "posiciones": [
+    8
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "cruzada-cuota-globex",
+   "tipo": "cruzada",
+   "segundos": 6.18,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 3 · hosting-agreement-globex.md · Fees]\nThe monthly fee is 1,150 euros, plus a one-off set-up fee of 2,400 euros. Prices may rise once a year, and never above the consumer price index. Storage above 2 terabytes is charged at 0.04 euros per gigabyte and month.\n</contexto>\n\nEl costo mensual del contrato de alojamiento con Globex es de 1,150 euros.",
+   "fragmentos": [
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "procedimiento-compras.md · Ofertas",
+    "hosting-agreement-globex.md · Fees",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "acta-seguimiento-portal-2027-02-10.md · Estado",
+    "acta-constitucion-app-movil.md · Presupuesto y plazos"
+   ],
+   "posiciones": [
+    3
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 4,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "cruzada-preaviso-globex",
+   "tipo": "cruzada",
+   "segundos": 2.98,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Para que no se renueve el contrato de alojamiento, hay que dar aviso con 90 días de antelación.",
+   "fragmentos": [
+    "hosting-agreement-globex.md · Term",
+    "guia-acogida.md · Vacaciones y permisos",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "hosting-agreement-globex.md · Termination and data return",
+    "hosting-agreement-globex.md · Service levels",
+    "booking-api-guide.md · Creating a booking",
+    "politica-teletrabajo.md · Modalidades",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "cruzada-limite-api",
+   "tipo": "cruzada",
+   "segundos": 5.49,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 1 · booking-api-guide.md · Rate limits]\nEvery partner can make 120 requests per minute. When the limit is exceeded the API answers with\nstatus code 429 and the header Retry-After tells how many seconds to wait. Partners with a signed volume agreement get 600 requests per minute.\n</contexto>\n\nUn socio puede hacer 120 peticiones por minuto a la API de reservas.",
+   "fragmentos": [
+    "booking-api-guide.md · Rate limits",
+    "procedimiento-compras.md · Ofertas",
+    "hosting-agreement-globex.md · Support",
+    "booking-api-guide.md · Authentication",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "booking-api-guide.md · Overview",
+    "procedimiento-incidencias.md · Prioridades",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 3,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "cruzada-reserva-pendiente",
+   "tipo": "cruzada",
+   "segundos": 4.92,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 1 · booking-api-guide.md · Creating a booking]\nA new booking stays in the pending state for 15 minutes. If the payment is not confirmed in that time, the booking is released.\n</contexto>\n\nUna reserva hecha por la API se guarda durante 15 minutos si no se confirma el pago. Esta información se encuentra en el fragmento 1.",
+   "fragmentos": [
+    "booking-api-guide.md · Creating a booking",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "procedimiento-compras.md · Recepción y pago",
+    "booking-api-guide.md · Webhooks",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones",
+    "acta-constitucion-app-movil.md · Alcance",
+    "procedimiento-incidencias.md · Prioridades"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "cross-remote-days",
+   "tipo": "cruzada",
+   "segundos": 2.6,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Puedes trabajar hasta dos días por semana desde casa sin necesidad de firmar un acuerdo. Esta es la modalidad general.",
+   "fragmentos": [
+    "hosting-agreement-globex.md · Term",
+    "guia-acogida.md · Vacaciones y permisos",
+    "politica-teletrabajo.md · Modalidades",
+    "politica-teletrabajo.md · Trabajo desde otro país",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "hosting-agreement-globex.md · Termination and data return",
+    "procedimiento-compras.md · Recepción y pago",
+    "information-security-policy.md · Data classification"
+   ],
+   "posiciones": [
+    3
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "cross-receipts",
+   "tipo": "cruzada",
+   "segundos": 2.7,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Debes presentar los gastos en los quince días siguientes a la vuelta.  \n<EVIDENCIA: SUFICIENTE>",
+   "fragmentos": [
+    "politica-viajes-y-gastos.md · Liquidación",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "guia-acogida.md · Vacaciones y permisos",
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "procedimiento-compras.md · Recepción y pago",
+    "booking-api-guide.md · Creating a booking",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "politica-viajes-y-gastos.md · Transporte"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "cross-restore-test",
+   "tipo": "cruzada",
+   "segundos": 3.26,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Se realizan pruebas de restauración de copias cada trimestre. Cada vez se restaura una copia elegida al azar en un servidor aislado.",
+   "fragmentos": [
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "plan-copias-y-continuidad.md · Pruebas",
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "information-security-policy.md · Access reviews",
+    "information-security-policy.md · Phishing and awareness",
+    "information-security-policy.md · Passwords and sign-in",
+    "procedimiento-incidencias.md · Prioridades"
+   ],
+   "posiciones": [
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "english-second-factor",
+   "tipo": "inglés",
+   "segundos": 2.9,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No, no puedes usar mensajes de texto como segundo factor. Según el fragmento 1, los mensajes de texto no son aceptados como segundo factor de autenticación.",
+   "fragmentos": [
+    "information-security-policy.md · Passwords and sign-in",
+    "politica-teletrabajo.md · Modalidades",
+    "information-security-policy.md · Data classification",
+    "acta-constitucion-portal-reservas.md · Alcance",
+    "hosting-agreement-globex.md · Termination and data return",
+    "hosting-agreement-globex.md · Support",
+    "booking-api-guide.md · Webhooks",
+    "booking-api-guide.md · Authentication"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "english-v1-shutdown",
+   "tipo": "inglés",
+   "segundos": 3.93,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 1 · booking-api-guide.md · Overview]\nThe current version is v2; version v1 will be switched off on 30 September 2027.\n</contexto>",
+   "fragmentos": [
+    "booking-api-guide.md · Overview",
+    "hosting-agreement-globex.md · Term",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "acta-seguimiento-portal-2027-03-10.md · Decisiones",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones",
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "booking-api-guide.md · Webhooks",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 4,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "english-credit",
+   "tipo": "inglés",
+   "segundos": 3.36,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Si la disponibilidad del alojamiento cae por debajo del 99.0 %, se recibe un crédito de 30 % de la tarifa mensual.",
+   "fragmentos": [
+    "hosting-agreement-globex.md · Service levels",
+    "booking-api-guide.md · Rate limits",
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "booking-api-guide.md · Cancelling",
+    "hosting-agreement-globex.md · Services",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "registro-riesgos-portal-reservas.md · R-04 Caída del proveedor de alojamiento",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 2,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "cercana-encuesta-objetivo",
+   "tipo": "cercana",
+   "segundos": 3.39,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "La pregunta no tiene respuesta en el contexto proporcionado. No se ha fijado un valor objetivo para la encuesta de satisfacción de clientes.",
+   "fragmentos": [
+    "procedimiento-compras.md · Ofertas",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "procedimiento-compras.md · Límites de aprobación",
+    "registro-riesgos-portal-reservas.md · R-05 Accesibilidad",
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "hosting-agreement-globex.md · Service levels"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "cercana-hotel-japon",
+   "tipo": "cercana",
+   "segundos": 3.66,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El contexto no menciona ningún límite por noche de hotel en Japón. La información disponible se refiere solo a España y el resto de Europa.",
+   "fragmentos": [
+    "booking-api-guide.md · Creating a booking",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "guia-acogida.md · Vacaciones y permisos",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "cercana-plantilla-centro",
+   "tipo": "cercana",
+   "segundos": 9.53,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 3 · acta-constitucion-portal-reservas.md · Propósito]\nAcme Corp alquila salas de reuniones y puestos de trabajo por horas en seis centros. Hoy las\nreservas se piden por teléfono o por correo y el personal de recepción las apunta en una hoja\nde cálculo compartida. El portal de reservas permitirá que cada cliente consulte la\ndisponibilidad, reserve y pague desde el navegador sin intervención de recepción. El caso de negocio parte de un dato medido en otoño de 2026: el 31 % de las llamadas a\nrecepción son para preguntar si hay una sala libre.\n</contexto>\n\nNo se especifica cuántas personas trabajan en cada centro de Acme Corp. La información proporcionada menciona que hay seis centros, pero no da detalles sobre el número de empleados en cada uno.",
+   "fragmentos": [
+    "plan-copias-y-continuidad.md · Si no hay acceso a la oficina",
+    "procedimiento-incidencias.md · Guardias",
+    "acta-constitucion-portal-reservas.md · Propósito",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "acta-constitucion-portal-reservas.md · Alcance",
+    "procedimiento-incidencias.md · Escalado",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "politica-viajes-y-gastos.md · A quién se aplica"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "cercana-proveedor-app",
+   "tipo": "cercana",
+   "segundos": 6.74,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 1 · acta-constitucion-app-movil.md · Organización]\nEl patrocinador es Bruno Lara, director comercial. La jefa de proyecto es Marta Olmo. El\ndesarrollo se contrata fuera, con un proveedor que se elegirá por concurso antes del 14 de mayo. El comité de seguimiento se reúne cada dos semanas, los jueves. Los cambios de alcance que\ncuesten más de 2.000 euros se deciden en ese comité.\n</contexto>",
+   "fragmentos": [
+    "acta-constitucion-app-movil.md · Organización",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "acta-seguimiento-portal-2027-03-10.md · Decisiones",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "acta-seguimiento-portal-2027-02-10.md · Estado",
+    "acta-constitucion-app-movil.md · Propósito",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "cercana-paternidad",
+   "tipo": "cercana",
+   "segundos": 2.49,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No se menciona en el contexto cuántas semanas de permiso por nacimiento de un hijo ofrece la empresa.",
+   "fragmentos": [
+    "hosting-agreement-globex.md · Term",
+    "guia-acogida.md · Vacaciones y permisos",
+    "information-security-policy.md · Access reviews",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "politica-teletrabajo.md · Trabajo desde otro país",
+    "procedimiento-compras.md · Recepción y pago",
+    "politica-teletrabajo.md · Modalidades"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "cercana-sueldo-jefe",
+   "tipo": "cercana",
+   "segundos": 8.21,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 4 · acta-constitucion-portal-reservas.md · Organización]\nLa patrocinadora es Clara Vega, directora de operaciones. El jefe de proyecto es Iván Prieto. Nora Salas representa a recepción y valida las pantallas del panel. El desarrollo lo hace un equipo interno de tres personas con Hugo Rey como responsable técnico. El comité de seguimiento se reúne el segundo miércoles de cada mes. Los cambios de alcance que cuesten más de 3.000 euros se deciden en ese comité; los menores los aprueba el jefe de proyecto.\n</contexto>\n\nNo hay información sobre el salario o remuneración de Iván Prieto en el contexto proporcionado.",
+   "fragmentos": [
+    "acta-seguimiento-portal-2027-03-10.md · Estado",
+    "hosting-agreement-globex.md · Fees",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "acta-constitucion-app-movil.md · Organización",
+    "procedimiento-compras.md · Límites de aprobación",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "procedimiento-compras.md · Ofertas"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "cercana-riesgo-app",
+   "tipo": "cercana",
+   "segundos": 15.73,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 6 · acta-constitucion-app-movil.md · Alcance]\nEntran en el alcance las versiones para iOS y Android, el aviso diez minutos antes de cada\nreserva y la apertura de puertas por Bluetooth en dos centros piloto: Puerto y Estación. Queda fuera el pago dentro de la app: quien no tenga una tarjeta guardada en el portal tendrá\nque añadirla allí.\n\n[Fragmento 7 · acta-constitucion-app-movil.md · Propósito]\nLa app móvil dará a los clientes habituales de Acme Corp una forma rápida de repetir sus\nreservas y de abrir la puerta de la sala con el teléfono. Se apoya en los mismos servicios que\nel portal de reservas, así que no puede empezar hasta que estos estén publicados. La idea sale de las entrevistas con clientes: quienes reservan más de cuatro veces al mes\nrepiten casi siempre la misma sala y la misma hora.\n\n[Fragmento 8 · acta-constitucion-app-movil.md · Objetivos y criterios de éxito]\nEl proyecto se dará por bueno si, seis meses después de publicarse, 1.200 clientes tienen la app\ninstalada y al menos el 25 % de las reservas repetidas se hace desde ella. La valoración media en las tiendas de aplicaciones debe quedar en 4 estrellas o más.\n</contexto>\n\nNo se mencionan riesgos específicos para el proyecto de la app móvil en los fragmentos proporcionados. La información disponible se refiere al alcance, propósito y objetivos del proyecto, pero no incluye una evaluación de riesgos.",
+   "fragmentos": [
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "acta-constitucion-portal-reservas.md · Alcance",
+    "guia-acogida.md · La primera semana",
+    "registro-riesgos-portal-reservas.md · R-05 Accesibilidad",
+    "acta-seguimiento-portal-2027-02-10.md · Estado",
+    "acta-constitucion-app-movil.md · Alcance",
+    "acta-constitucion-app-movil.md · Propósito",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "cercana-marca-portatil",
+   "tipo": "cercana",
+   "segundos": 6.53,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\n[Fragmento 1 · politica-teletrabajo.md · Equipo y gastos]\nLa empresa entrega un portátil, una pantalla y unos auriculares. Quien tenga la modalidad\nampliada recibe además 35 euros al mes por los gastos de casa y puede pedir una silla de\ntrabajo. El equipo se devuelve en los cinco días laborables siguientes al fin del acuerdo.\n</contexto>\n\nNo se menciona la marca del portátil que entrega la empresa a quien teletrabaja.",
+   "fragmentos": [
+    "politica-teletrabajo.md · Equipo y gastos",
+    "politica-teletrabajo.md · Modalidades",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones",
+    "acta-constitucion-app-movil.md · Organización",
+    "acta-seguimiento-portal-2027-03-10.md · Decisiones",
+    "hosting-agreement-globex.md · Services",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "information-security-policy.md · Scope"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "near-sla-latency",
+   "tipo": "cercana",
+   "segundos": 300.1,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "ReadTimeout",
+   "respuesta": "",
+   "fragmentos": [
+    "hosting-agreement-globex.md · Service levels",
+    "hosting-agreement-globex.md · Services",
+    "hosting-agreement-globex.md · Termination and data return",
+    "hosting-agreement-globex.md · Support",
+    "booking-api-guide.md · Creating a booking",
+    "procedimiento-incidencias.md · Prioridades",
+    "registro-riesgos-portal-reservas.md · R-04 Caída del proveedor de alojamiento",
+    "booking-api-guide.md · Rate limits"
+   ],
+   "correcta": false,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": []
+  },
+  {
+   "id": "near-api-languages",
+   "tipo": "cercana",
+   "segundos": 2.25,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "",
+   "fragmentos": [
+    "booking-api-guide.md · Overview",
+    "booking-api-guide.md · Cancelling",
+    "booking-api-guide.md · Webhooks",
+    "booking-api-guide.md · Rate limits",
+    "booking-api-guide.md · Creating a booking",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "acta-constitucion-app-movil.md · Alcance",
+    "acta-constitucion-portal-reservas.md · Alcance"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "near-ciso-phone",
+   "tipo": "cercana",
+   "segundos": 2.92,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<contexto>\nNo se menciona el número de teléfono de Rita Moss en ninguno de los fragmentos proporcionados.\n</contexto>",
+   "fragmentos": [
+    "information-security-policy.md · Scope",
+    "booking-api-guide.md · Test environment",
+    "procedimiento-incidencias.md · Cómo se avisa",
+    "hosting-agreement-globex.md · Support",
+    "acta-constitucion-app-movil.md · Propósito",
+    "booking-api-guide.md · Creating a booking",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "ajena-gofio",
+   "tipo": "ajena",
+   "segundos": 2.34,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "",
+   "fragmentos": [
+    "acta-constitucion-app-movil.md · Organización",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "procedimiento-incidencias.md · Después de una P1",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "politica-teletrabajo.md · Seguridad",
+    "acta-seguimiento-portal-2027-03-10.md · Acciones"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "ajena-everest",
+   "tipo": "ajena",
+   "segundos": 3.55,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "La pregunta no tiene relación con el contexto proporcionado. No se menciona el Everest ni su altura en ninguno de los fragmentos.",
+   "fragmentos": [
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "guia-acogida.md · Formación",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "plan-copias-y-continuidad.md · Si no hay acceso a la oficina"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "ajena-mundial",
+   "tipo": "ajena",
+   "segundos": 3.0,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "La información proporcionada en el contexto no contiene datos sobre quién ganó el mundial de fútbol de 2010.",
+   "fragmentos": [
+    "acta-seguimiento-portal-2027-02-10.md · Asistentes",
+    "acta-seguimiento-portal-2027-03-10.md · Asistentes",
+    "acta-seguimiento-portal-2027-03-10.md · Acciones",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "plan-copias-y-continuidad.md · Si no hay acceso a la oficina",
+    "acta-constitucion-app-movil.md · Organización",
+    "information-security-policy.md · Access reviews",
+    "information-security-policy.md · Phishing and awareness"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "ajena-fotosintesis",
+   "tipo": "ajena",
+   "segundos": 3.59,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "La fotosíntesis es el proceso mediante el cual las plantas convierten la luz solar en energía química. Este proceso ocurre en las cloroplastos de las células vegetales.",
+   "fragmentos": [
+    "procedimiento-incidencias.md · Prioridades",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "acta-seguimiento-portal-2027-03-10.md · Asistentes",
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción",
+    "acta-constitucion-app-movil.md · Alcance",
+    "registro-riesgos-portal-reservas.md · R-01 Pasarela de pago",
+    "hosting-agreement-globex.md · Services"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "foreign-capital",
+   "tipo": "ajena",
+   "segundos": 3.07,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "La capital de Australia es Canberra.",
+   "fragmentos": [
+    "acta-constitucion-app-movil.md · Presupuesto y plazos",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "politica-viajes-y-gastos.md · Transporte",
+    "politica-teletrabajo.md · Horario y disponibilidad",
+    "booking-api-guide.md · Creating a booking",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "hosting-agreement-globex.md · Services"
+   ],
+   "correcta": true
+  }
+ ],
+ "archivo": "rag-ficticio-2026-12-24T03-43-41.json"
+}

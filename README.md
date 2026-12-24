@@ -91,9 +91,10 @@ los 15 elementos esperados.
 
 El RAG tiene además una evaluación que cualquiera puede repetir con `scripts/benchmark-rag`:
 documentos ficticios, 47 preguntas con su evidencia etiquetada y 16 sin respuesta. En la GTX 1070
-con `qwen3.5:9b` (24-12-2026, dos ejecuciones), el recall@8 de la búsqueda es de 0,99, acierta 38
-y 42 de las 47 preguntas con respuesta y se abstiene en las 16 que no la tienen. Casi todos los
-fallos son abstenciones que no tocaban. Definición de cada métrica, límites y fallos en [docs/EVALUACION-RAG.md](docs/EVALUACION-RAG.md).
+con `qwen3.5:9b` (24-12-2026), el recall@8 de la búsqueda es de 0,99. La primera medida destapó
+que Jarvis se abstenía en preguntas que sabía contestar; al corregirlo pasó de 38 y 42 aciertos de
+47 a 45 y 46 (dos ejecuciones con cada versión), sin perder ninguna de las 16 abstenciones
+correctas. Definición de cada métrica, límites y lo que se pierde a cambio en [docs/EVALUACION-RAG.md](docs/EVALUACION-RAG.md).
 
 ## Gestión del proyecto
 
@@ -190,7 +191,7 @@ Estado detallado y lo que queda en `docs/ROADMAP.md`; criterios de aceptación e
 
 Quiero seguir profundizando en el proyecto después del TFM. Lo siguiente:
 
-- Corregir las abstenciones indebidas que destapó la [evaluación del RAG](docs/EVALUACION-RAG.md) y ampliarla con preguntas de usuarios reales.
+- Ampliar la [evaluación del RAG](docs/EVALUACION-RAG.md) con preguntas de usuarios reales y con los modelos del despliegue.
 - Comparar los modelos locales con modelos de referencia en la misma batería, para saber cuándo compensa cada uno.
 - Usar Codex como parte del mantenimiento: revisión de PR, triaje de issues y tareas de mantenimiento con aprobación humana. También quiero dominar el ecosistema de OpenAI y Codex a fondo, y este repo es donde lo pruebo y lo documento.
 

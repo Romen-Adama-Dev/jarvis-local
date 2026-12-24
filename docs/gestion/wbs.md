@@ -46,6 +46,7 @@ Leyenda de estado: hecho, en curso, pendiente, retirado.
 | **7** | **Validación y transición** | | | |
 | 7.1 | Benchmarks del sistema | RAG, traducción, actas y documentos medidos en la L4 | hecho | [BENCHMARKS.md](../BENCHMARKS.md) |
 | 7.1.1 | Evaluación del RAG con conjunto etiquetado | 47 preguntas con respuesta y 16 sin ella sobre documentos ficticios; recall@k, MRR, abstención y fidelidad | hecho | [EVALUACION-RAG.md](../EVALUACION-RAG.md), `scripts/benchmark-rag` |
+| 7.1.2 | Corrección de las abstenciones indebidas | De 38 y 42 aciertos de 47 a 45 y 46, con las 16 abstenciones correctas | hecho | [EVALUACION-RAG.md](../EVALUACION-RAG.md#corrección-de-las-abstenciones-indebidas) |
 | 7.2 | Pruebas con usuarios (UAT) | 5 participantes, ahorro de tiempo y escala SUS | pendiente | [UAT.md](../UAT.md) |
 | 7.3 | Demo de la defensa | Guion con proyecto ficticio | hecho | [DEMO.md](../DEMO.md) |
 | 7.4 | Paso a producción | Piloto, formación y traspaso a operación | pendiente | [plan.md](plan.md), [raid.md](raid.md) |
