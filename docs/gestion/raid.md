@@ -23,7 +23,7 @@ Escalas: probabilidad e impacto en alta, media o baja.
 
 | ID | Riesgo | Prob. | Impacto | Mitigación | Responsable |
 |---|---|---|---|---|---|
-| R1 | El modelo responde con algo que la documentación no dice | Media | Alto | Abstención con marca `insufficient_evidence`; `scripts/benchmark-jarvis` tras cada cambio de modelo o de prompt (hoy 4/4 abstenciones y 14/18 respuestas correctas con fuente); revisión de los fallos uno a uno en [BENCHMARKS.md](../BENCHMARKS.md) | Responsable técnico |
+| R1 | El modelo responde con algo que la documentación no dice | Media | Alto | Abstención con marca `insufficient_evidence`; `scripts/benchmark-jarvis` tras cada cambio de modelo o de prompt (4/4 abstenciones y 15/18 respuestas correctas con fuente, antes del cambio de prompt del 24-12-2026; pendiente de repetir); `scripts/benchmark-rag` con documentos ficticios (16/16 abstenciones; 45/47 y 46/47 respuestas en dos ejecuciones); revisión de los fallos uno a uno en [BENCHMARKS.md](../BENCHMARKS.md) y [EVALUACION-RAG.md](../EVALUACION-RAG.md) | Responsable técnico |
 | R2 | La GPU de producción tiene menos VRAM que la de las pruebas | Media | Medio | `scripts/select-models` elige modelo por franjas de VRAM ([MODELS.md](../MODELS.md)); `compose.cpu.yml` como último recurso, con más latencia | Responsable técnico |
 | R3 | Un documento o un correo intenta inyectar instrucciones al agente | Media | Alto | Correo delimitado como contenido no confiable; `exec` con lista blanca de solo lectura; toda acción externa pide confirmación con botón fuera del modelo ([SECURITY.md](../SECURITY.md)) | Seguridad |
 | R4 | Un servicio interno queda expuesto a Internet | Baja | Alto | Sin `ports:` publicados fuera de loopback; acceso remoto solo por Tailscale; comprobación con `ss -tlnp` (criterio 3 de [ACCEPTANCE.md](../ACCEPTANCE.md)) | Seguridad |
@@ -49,9 +49,10 @@ Escalas: probabilidad e impacto en alta, media o baja.
 | ID | Incidencia | Efecto | Acción | Responsable |
 |---|---|---|---|---|
 | I1 | La UAT con usuarios y la medición del ahorro de tiempo no se han hecho | Sin dato real de ahorro para justificar el paso a producción | Ejecutar el protocolo de [UAT.md](../UAT.md) con 5 participantes | PM |
-| I2 | 4 de 18 preguntas del benchmark de RAG fallan | Riesgo R1 sigue abierto | Revisar recuperación y chunking de esos casos; repetir el benchmark | Responsable técnico |
+| I2 | 3 de 18 preguntas del benchmark de RAG fallan | Riesgo R1 sigue abierto | Revisar recuperación y chunking de esos casos; repetir el benchmark | Responsable técnico |
 | I3 | Las actas no distinguen quién habla | El usuario tiene que asignar intervenciones a mano | Diarización local (pendiente en [ROADMAP.md](../ROADMAP.md), 4.1) | Responsable técnico |
 | I4 | El calendario no mueve ni cancela reuniones ni crea recurrentes | Parte de la agenda se sigue llevando en OpenProject a mano | Ampliar `jarvis-calendar` | Responsable técnico |
+| I5 | El RAG se abstenía en preguntas que sí tienen respuesta (8 y 4 de 47 en dos ejecuciones). Corregido el 24-12-2026 para `qwen3.5:9b`: 1 y 0 de 47, con las 16 abstenciones correctas ([EVALUACION-RAG.md](../EVALUACION-RAG.md#corrección-de-las-abstenciones-indebidas)) | Al callar menos, un error de razonamiento del modelo llega antes al usuario. Con `qwen3:8b` acierta más, pero cita menos y en una prueba aparte inventó una respuesta | Repetir `scripts/benchmark-rag` con los modelos del despliegue y con preguntas de usuarios antes de cerrarla | Responsable técnico |
 
 ## Dependencias
 
@@ -69,6 +70,6 @@ Escalas: probabilidad e impacto en alta, media o baja.
 RAID log for the production rollout. The main risks are answers not backed by the
 documents (mitigated with abstention and a repeatable benchmark), prompt injection through
 documents or email (approval buttons outside the model, read-only command allowlist) and
-single-user access. Open issues: user acceptance testing, 4 failing RAG benchmark
-questions, speaker diarization and calendar edits. Each entry has an owner role and a
-mitigation.
+single-user access. Open issues: user acceptance testing, RAG benchmark failures (including
+wrong abstentions), speaker diarization and calendar edits. Each entry has an owner role and
+a mitigation.

@@ -1,0 +1,409 @@
+{
+ "_doc": "Lectura de una muestra de las afirmaciones de rag-ficticio-2026-12-24T03-06-52.json junto a los fragmentos que recibió el modelo: las que el juez rechazó, todas, y 24 de las que aceptó, al azar. Una sola pasada, sin segundo revisor.",
+ "juez_rechaza": {
+  "total": 32,
+  "citas_sueltas": 2,
+  "respaldadas_en_la_revision": 23
+ },
+ "juez_acepta": {
+  "total_en_la_ejecucion": 100,
+  "muestra": 24,
+  "citas_sueltas": 2,
+  "respaldadas_en_la_revision": 22
+ },
+ "fidelidad_estimada": 0.942,
+ "afirmaciones": [
+  {
+   "id": "directa-tres-ofertas",
+   "afirmacion": "La fórmula implícita para la comparativa de estas ofertas se basa en los siguientes criterios con sus respectivas ponderaciones: precio (50 puntos), plazo (20 puntos), calidad y referencias (20 puntos) y criterios ambientales (10 puntos).",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "directa-p1-solucion",
+   "afirmacion": "Debes solucionar una incidencia P1 en un plazo máximo de 4 horas.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "directa-dias-presenciales",
+   "afirmacion": "<contexto>Fragmento 1 · politica-teletrabajo.md · Horario y disponibilidad</contexto>",
+   "juez": false,
+   "revision": null,
+   "nota": "Es una cita suelta, no una afirmación."
+  },
+  {
+   "id": "parafrasis-perdi-ticket",
+   "afirmacion": "Sin embargo, es importante recordar que para cualquier gastos, la norma general exige presentarlos en los quince días siguientes a la vuelta junto con foto de cada recibo; por tanto, aunque el importe sea reembolsable por no superar los 10 euros, la ausencia de la documentación habitual (el tique) activa esta regla específica de excepción.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-playa-fuera-ue",
+   "afirmacion": "No, no puedes trabajar desde Marruecos durante un mes completo.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-quien-manda",
+   "afirmacion": "Si la oficina se inunda (lo que implica \"no haber acceso a la oficina\" o estar sin localizar), primero se traslada al centro de respaldo.",
+   "juez": false,
+   "revision": false,
+   "nota": "Mezcla no tener acceso a la oficina con no localizar a la responsable, y solo se traslada el equipo de operaciones."
+  },
+  {
+   "id": "parafrasis-quien-manda",
+   "afirmacion": "La decisión de traslado corresponde a Clara Vega.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-quien-manda",
+   "afirmacion": "«El equipo de operaciones se traslada al centro Estación...",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-quien-manda",
+   "afirmacion": "«La patrocinadora es Clara Vega, directora de operaciones.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-quien-manda",
+   "afirmacion": "El jefe de proyecto es Iván Prieto...»  (Contexto sobre roles para identificar quién toma la decisión en caso de fallo).",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "Compensación: El uso del coche propio se compensa a 0,26 euros por kilómetro <contexto>.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "Nota sobre la redacción: El texto original menciona \"El taxi se paga...\" en el contexto de la política de gastos de viaje.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "Dado que no se especifica un límite de importe, pero sí que las multas no se abonan y los billetes/hoteles se reservan por agencia (salvo explicación para viajes propios), inferimos que la compensación aplica a servicios externos necesarios bajo la modalidad de \"transporte\" cuando no hay alternativa pública o fuera del horario comercial.",
+   "juez": false,
+   "revision": false,
+   "nota": "Deducción propia, sin apoyo en el documento."
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "La interpretación segura es que el servicio de taxi está permitido para pago (no multa) y con la tarifa indicada para vehículos propios/transporte privado en general en esos horarios.",
+   "juez": false,
+   "revision": false,
+   "nota": "Aplica al taxi la tarifa del coche propio."
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "Sin embargo, el texto original en Fragmento 1 dice explícitamente: \"El uso del coche propio se compensa a 0,26 euros por kilómetro\".",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "Asumiendo que \"pagar\" aquí implica ser un gasto reembolsable bajo los mismos términos de tarifa/kilómetro o una tarifa fija no especificada pero permitida.",
+   "juez": false,
+   "revision": false,
+   "nota": "Suposición propia sobre la tarifa del taxi."
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "La tarifa exacta para taxi no está dada, solo la del coche propio.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-trocear",
+   "afirmacion": "<Fragmento 7 · procedimiento-compras.md · Ofertas> A partir de 3.000 euros se piden tres ofertas por escrito...</Fragmento 7>",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-datos-perdidos",
+   "afirmacion": "Cita adicional: \"La base de datos de reservas se copia cada seis horas...\" —",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "similar-cambios-portal",
+   "afirmacion": "Información extraída de.",
+   "juez": false,
+   "revision": null,
+   "nota": "Es una cita suelta, no una afirmación."
+  },
+  {
+   "id": "similar-gasto-febrero",
+   "afirmacion": "Cita: \"El diseño está terminado a falta de dos pantallas del panel de recepción.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-puesta-en-marcha",
+   "afirmacion": "Aunque el documento menciona una reunión o seguimiento en febrero, no hay mención alguna de ninguna \"reunión de marzo\" que haya modificado la fecha de puesta en marcha.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-puesta-en-marcha",
+   "afirmacion": "Por lo tanto, basado estrictamente en el contexto proporcionado, la fecha inicial y la actual tras los eventos documentados son las mismas.",
+   "juez": false,
+   "revision": false,
+   "nota": "Da por vigente la fecha del acta de febrero; el acta de marzo no estaba entre los fragmentos."
+  },
+  {
+   "id": "multiple-cancelacion",
+   "afirmacion": "Se aprueba que la cancelación sea gratuita hasta 24 horas antes de la reserva.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-accesibilidad",
+   "afirmacion": "La decisión se tomó en la que Clara Vega liberó 2.500 euros de la reserva de contingencia para dicha revisión, contratando a esta entidad específica.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-hosting-riesgo",
+   "afirmacion": "Esto se deriva de multiplicar su probabilidad (1) por su impacto (5), tal como se define en la metodología de puntaje.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-hosting-riesgo",
+   "afirmacion": "El texto indica explícitamente: \"Una caída larga de Globex Hosting dejaría el portal sin servicio.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-hosting-riesgo",
+   "afirmacion": "En caso de que la disponibilidad caiga por debajo de este umbral, el cliente recibe un crédito.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-hotel-aprobacion",
+   "afirmacion": "En cuanto a quién debe aprobarlo, dado que la estancia son tres noches (3 × 150 € = 450 €) más dietas, el coste total probable supera los 800 euros.",
+   "juez": false,
+   "revision": false,
+   "nota": "Hace una cuenta propia que no llega a los 800 euros; el importe estaba en la pregunta."
+  },
+  {
+   "id": "multiple-hotel-aprobacion",
+   "afirmacion": "Calculando una dieta mínima de 38 € (España) o 55 € (extranjero) x 2 días (asumiendo entrada y salida), el gasto total rondará los 740-820 €, por lo que si la duración o costes reales superan 800 €, requiere aprobación financiera.",
+   "juez": false,
+   "revision": false,
+   "nota": "Cuenta propia con datos que nadie ha dado."
+  },
+  {
+   "id": "cross-remote-days",
+   "afirmacion": "In contrast, the expanded mode allows up to four days per week but requires a signed agreement that is reviewed annually.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "cross-receipts",
+   "afirmacion": "The refund is processed via the next month's payslip.",
+   "juez": false,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "cross-receipts",
+   "afirmacion": "Additionally, you must include a photo of each receipt with the submission; expenses without a receipt are only reimbursable if they are less than 10 euros.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "cross-receipts",
+   "afirmacion": "You must submit your expenses within fifteen days following your return from the trip.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "cross-restore-test",
+   "afirmacion": "<Fragmento 2 · plan-copias-y-continuidad.md · Pruebas>",
+   "juez": true,
+   "revision": null,
+   "nota": "Es una cita suelta, no una afirmación."
+  },
+  {
+   "id": "cruzada-preaviso-globex",
+   "afirmacion": ">  \"It renews automatically for periods of 12 months unless one of the parties gives written notice 90 days before the end.\"",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "cruzada-reserva-pendiente",
+   "afirmacion": "If the payment is not confirmed in that time, the booking is released.\".",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "cruzada-reserva-pendiente",
+   "afirmacion": "Una reserva nueva permanece en estado pendiente durante 15 minutos.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "directa-dias-presenciales",
+   "afirmacion": "Los miércoles son presenciales para todo el mundo, también en la modalidad ampliada.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "directa-hotel-espana",
+   "afirmacion": "El límite por noche de hotel en España es de 110 euros (con desayuno incluido).",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "directa-kilometro",
+   "afirmacion": "<Fragmento 1 · politica-viajes-y-gastos.md · Transporte>",
+   "juez": true,
+   "revision": null,
+   "nota": "Es una cita suelta, no una afirmación."
+  },
+  {
+   "id": "english-credit",
+   "afirmacion": "If the hosting availability drops below 99.0 %, you receive a credit of 30 % of the monthly fee.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-cancelacion",
+   "afirmacion": "Después se cobra la mitad del importe.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-contingencia",
+   "afirmacion": "Para el proyecto del portal, la reserva de contingencia es de 9.000 euros.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-hotel-aprobacion",
+   "afirmacion": "Para tu viaje a París (destino dentro del resto de Europa), el límite de hotel es de 150 euros por noche, siempre que incluya desayuno.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-puesta-en-marcha",
+   "afirmacion": "Al principio, según la información disponible en los documentos, la puesta en marcha del portal estaba prevista para el 3 de mayo de 2027 <> y esta fecha se mantiene después de los cambios observados en febrero <>.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "El texto original dice: \"El taxi se paga entre las 22:00 y las 7:00 o cuando no haya transporte público.\" y separa el uso de coche propio en otra oración.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "Horario del pago con taxi: El taxi se paga entre las 22:00 y las 7:00 o cuando no haya transporte público <contexto>.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "Para el taxi, dice \"El taxi se paga...\".",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "Sí, puedes coger un taxi a medianoche porque el horario de pago con taxi es entre las 22:00 y las 7:00 <contexto>.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-quien-manda",
+   "afirmacion": "Si ella no está localizable (o no coge el teléfono, impidiendo la comunicación directa), la decisión recae en Bruno Lara.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-robo-cuenta",
+   "afirmacion": "Sin embargo, para cambios específicos de cuenta bancaria ya registrados (como el caso del proveedor que te escribe), el procedimiento establecido es confirmar siempre el cambio por teléfono con un contacto ya conocido.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-silla",
+   "afirmacion": "Además de los dispositivos estándar (portátil, pantalla y auriculares), el personal asignado a esta modalidad recibe 35 euros mensuales para gastos en casa y puede solicitar una silla de trabajo.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-silla",
+   "afirmacion": "Según la información proporcionada, la persona con derecho a pedir una silla de trabajo es quien se encuentra en la modalidad ampliada de teletrabajo.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "similar-cambios-portal",
+   "afirmacion": "En el caso del portal de reservas, el comité de seguimiento decide los cambios de alcance que cuesten más de 3.000 euros.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "similar-gasto-febrero",
+   "afirmacion": "Se han gastado 21.300 euros...",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  }
+ ]
+}

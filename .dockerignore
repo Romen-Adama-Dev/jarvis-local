@@ -9,6 +9,7 @@
 **/.pytest_cache
 **/.ruff_cache
 .claude
+.cache
 infra/compose/n8n_data
 infra/compose/changedetection
 infra/compose/webui_data
