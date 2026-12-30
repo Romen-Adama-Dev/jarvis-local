@@ -168,6 +168,9 @@ indexada (con derechos de autor) y los resultados se suben al repo público.
 | `actas` | Una reunión de 2 min sintetizada con la voz de Jarvis (Piper): tiempo total, error de transcripción (WER frente al guion) y los 15 elementos del acta | El guion de `casos/reunion.json` |
 | `documentos` | Un resumen generado desde el RAG: tiempo y secciones con evidencia | "Los dominios de desempeño del proyecto" |
 
+Para la recuperación (recall@k, MRR) y la fidelidad, con documentos ficticios que cualquiera
+puede descargar, está `scripts/benchmark-rag`: [EVALUACION-RAG.md](EVALUACION-RAG.md).
+
 ### Resultados del 01-10-2026
 
 NVIDIA L4, `gemma4:26b-a4b-it-qat`, `main` en `41bf5c5`

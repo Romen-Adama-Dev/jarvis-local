@@ -1,0 +1,267 @@
+{
+ "_doc": "Lectura de una muestra de las afirmaciones de rag-ficticio-2026-12-24T01-08-25.json junto a los fragmentos que recibió el modelo: las que el juez rechazó, todas, y 24 de las que aceptó, al azar. Una sola pasada, sin segundo revisor.",
+ "juez_rechaza": {
+  "total": 12,
+  "respaldadas_en_la_revision": 9
+ },
+ "juez_acepta": {
+  "total_en_la_ejecucion": 74,
+  "muestra": 24,
+  "respaldadas_en_la_revision": 23
+ },
+ "fidelidad_estimada": 0.929,
+ "afirmaciones": [
+  {
+   "id": "directa-p1-solucion",
+   "afirmacion": "Según la información del documento, para una incidencia de prioridad P1 (ningún centro puede cobrar o reservar), el tiempo de solución es de 4 horas.",
+   "juez": false,
+   "revision": true,
+   "nota": "Lo dice el fragmento 1."
+  },
+  {
+   "id": "parafrasis-robo-cuenta",
+   "afirmacion": "Además, si es la primera vez que tratas datos personales con este proveedor, deberás recibir una declaración de protección de datos.",
+   "juez": false,
+   "revision": false,
+   "nota": "El documento la pide a los proveedores nuevos que vayan a tratar datos personales; la respuesta cambia la condición."
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "La compensación por el uso del coche propio se realiza a 0,26 euros/km (aplicando también peajes y aparcamiento), pero esto es para coches privados, no aplica directamente al taxi salvo que haya una mención específica en fragmentos adicionales no presentes aquí sobre tarifas fijas de taxi.",
+   "juez": false,
+   "revision": true,
+   "nota": "El dato es exacto (fragmento 1); lo demás es una aclaración que no añade hechos."
+  },
+  {
+   "id": "parafrasis-noche-taxi",
+   "afirmacion": "Fragmento 3: \"Los gastos se presentan en los quince días siguientes a la vuelta, con foto de cada recibo.\"",
+   "juez": false,
+   "revision": true,
+   "nota": "Cita literal del fragmento 3."
+  },
+  {
+   "id": "parafrasis-silla",
+   "afirmacion": "La normativa establece que este grupo recibe, además del portátil, pantalla y auriculares, un complemento de 35 euros al mes para gastos de casa y tiene la opción de solicitar una silla de trabajo.",
+   "juez": false,
+   "revision": true,
+   "nota": "Lo dice el fragmento 6."
+  },
+  {
+   "id": "parafrasis-silla",
+   "afirmacion": "El personal que atiende a clientes en los centros, como el de recepción, no puede teletrabajar bajo ninguna modalidad y, por tanto, no califica para este beneficio.",
+   "juez": false,
+   "revision": true,
+   "nota": "Se deduce de los fragmentos 3 y 6."
+  },
+  {
+   "id": "similar-presupuesto-portal",
+   "afirmacion": "SIN_EVIDENCIA: Si la pregunta se refería al presupuesto de otro proyecto o entidad distinta dentro del texto proporcionado, el dato no está explícitamente identificado con ese nombre específico en los fragmentos dados, aunque existe un segundo presupuesto diferente para una aplicación móvil (57.500 euros).",
+   "juez": false,
+   "revision": true,
+   "nota": "La cifra de la app móvil es correcta (fragmento 6); la frase sobra."
+  },
+  {
+   "id": "multiple-puesta-en-marcha",
+   "afirmacion": "La única referencia temporal en marzo es un hito del proyecto: \"el primer centro en pruebas (19 de marzo)\".",
+   "juez": false,
+   "revision": true,
+   "nota": "Correcto con los fragmentos que recibió: el acta de marzo no estaba entre ellos."
+  },
+  {
+   "id": "multiple-cancelacion",
+   "afirmacion": "Este cambio se decidió durante la reunión del 10 de marzo, estableciendo que el periodo gratuito ahora es de 48 horas, mientras que en la reunión del 10 de febrero  solo estaba aprobado hasta las 24 horas.",
+   "juez": false,
+   "revision": true,
+   "nota": "Lo dicen los fragmentos 4 y 5."
+  },
+  {
+   "id": "multiple-contingencia",
+   "afirmacion": "Nota: En ambos documentos se especifica que esta reserva forma parte del presupuesto aprobado y tiene restricciones específicas sobre quién puede autorizar su liberación (la patrocinadora en el caso del portal, aunque el documento de la app no detalla explícitamente a quién pertenece el poder de decisión, sí indica el monto disponible).",
+   "juez": false,
+   "revision": false,
+   "nota": "El acta de la app no pone ninguna restricción a la reserva."
+  },
+  {
+   "id": "cruzada-cuota-globex",
+   "afirmacion": "Además, existen cargos adicionales por almacenamiento superior a 2 terabytes (0,04 euros por gigabyte y mes).",
+   "juez": false,
+   "revision": true,
+   "nota": "Lo dice el fragmento 4, en inglés."
+  },
+  {
+   "id": "cross-restore-test",
+   "afirmacion": "Additionally, if a backup cannot be restored or shows issues during these tests, it is identified and corrected (e.g., missing certificates in December 2026 were addressed afterward).",
+   "juez": false,
+   "revision": false,
+   "nota": "Convierte en regla lo que fue un caso concreto de diciembre de 2026."
+  },
+  {
+   "id": "cross-receipts",
+   "afirmacion": "According to the provided text, expenses must be submitted within fifteen days following the return from a trip.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "cross-receipts",
+   "afirmacion": "If an expense does not have a receipt, it will only be reimbursed if it is less than 10 euros.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "cruzada-contrasena",
+   "afirmacion": "Según la política de seguridad informática, las contraseñas deben tener al menos 14 caracteres.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "cruzada-cuota-globex",
+   "afirmacion": "El coste mensual del contrato de alojamiento con Globex es de 1.150 euros.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "cruzada-limite-api",
+   "afirmacion": "Si hay un acuerdo firmado sobre volumen, este límite aumenta a 600 peticiones por minuto.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "directa-facturas",
+   "afirmacion": "Se pagan las facturas a 30 días desde la fecha de recepción de la factura.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "directa-formacion",
+   "afirmacion": "Cada persona dispone de 600 euros al año para formación.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "english-second-factor",
+   "afirmacion": "According to Fragmento 1, text messages are explicitly not accepted as a second factor.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-contingencia",
+   "afirmacion": "App Móvil: 6.000 euros",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-contingencia",
+   "afirmacion": "Este importe solo puede liberarse la patrocinadora.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-contingencia",
+   "afirmacion": "Según el Fragmento 4, el presupuesto total aprobado es de 84.000 euros, de los cuales 9.000 euros son reserva de contingencia.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-hotel-aprobacion",
+   "afirmacion": "Por lo tanto, necesitas el permiso del responsable directo y de dirección financiera debido a que el presupuesto supera los 800 euros.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "multiple-puesta-en-marcha",
+   "afirmacion": "Tras los eventos descritos en Fragmento 4 (donde se menciona que \"la puesta en marcha se mantiene en el 3 de mayo\" a finales de febrero), la fecha sigue siendo el 3 de mayo de 2027.",
+   "juez": true,
+   "revision": false,
+   "nota": "El acta es del 10 de febrero, no de finales de mes, y da por vigente una fecha que cambió después."
+  },
+  {
+   "id": "parafrasis-excel",
+   "afirmacion": "Para evitar que el personal de recepción siga apuntando reservas en la hoja de cálculo (Excel) por costumbre, se debe retirar el permiso de escritura del documento el día de la puesta en marcha.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-robo-cuenta",
+   "afirmacion": "Debes confirmar el cambio de cuenta bancaria siempre por teléfono con un contacto ya conocido, nunca respondiendo al correo que lo pide.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-silla",
+   "afirmacion": "Beneficio = Modalidad Amplaída + (35€ / mes), con Derecho(Silla) = Verdadero.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-trocear",
+   "afirmacion": "<fragmento_1>: \"Partir una compra para no llegar a un límite se considera una falta grave.\"",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-trocear",
+   "afirmacion": "Entre 500 y 5.000 euros: Aprobación por el responsable del departamento.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-trocear",
+   "afirmacion": "Por encima de 30.000 euros: Decisión del comité de dirección.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "parafrasis-trocear",
+   "afirmacion": "SIN_EVIDENCIA: No existe ninguna regla o excepción en el contexto que permita saltarse estos límites mediante divisiones artificiales de pedidos.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "similar-alameda-marzo",
+   "afirmacion": "Según los documentos proporcionados, específicamente el Fragmento 2, la fecha en la que empieza Alameda las pruebas es el 9 de abril.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "similar-comite-app",
+   "afirmacion": "El comité de seguimiento de la app móvil se reúne cada dos semanas, los jueves.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "similar-presupuesto-app",
+   "afirmacion": "De este total, 6.000 euros se destinan específicamente a la reserva de contingencia.",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  },
+  {
+   "id": "similar-presupuesto-portal",
+   "afirmacion": "El presupuesto aprobado para el portal de reservas es de 84.000 euros, de los cuales 9.000 euros corresponden a reserva de contingencia (fuente: ).",
+   "juez": true,
+   "revision": true,
+   "nota": ""
+  }
+ ]
+}

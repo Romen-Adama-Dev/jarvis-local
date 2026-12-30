@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Evaluación del RAG con documentos ficticios y preguntas etiquetadas (docs/EVALUACION-RAG.md):
+# recall@k y MRR, respuestas correctas, abstención y fidelidad.
+#
+#   scripts/benchmark-rag --modelo qwen3.5:9b --juez qwen3:8b   # todo
+#   scripts/benchmark-rag --modelo qwen3.5:9b                   # sin juez
+#   scripts/benchmark-rag --modelo qwen3.5:9b --solo-recuperacion
+#
+# Necesita uv, Docker y Ollama con esos modelos (OLLAMA_HOST). No usa el Qdrant de Jarvis ni
+# toca sus documentos: levanta uno temporal en 127.0.0.1 y lo retira al acabar. La primera vez
+# descarga los embeddings y el reranker (~2 GB) a .cache/, o a JARVIS_MODELS_DIR si está.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+image="$(sed -n 's/^ *image: \(qdrant\/qdrant:[^ ]*\).*/\1/p' compose.yml | head -1)"
+name="jarvis-benchmark-rag-$$"
+trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
+docker run -d --name "$name" -p 127.0.0.1::6333 "$image" >/dev/null
+port="$(docker port "$name" 6333/tcp | head -1 | sed 's/.*://')"
+export QDRANT_URL="http://127.0.0.1:$port"
+curl -fs --retry 30 --retry-delay 1 --retry-all-errors "$QDRANT_URL/readyz" >/dev/null
+
+gpu="$(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null | head -1 || true)"
+export BENCH_GPU="${gpu:-sin GPU}"
+BENCH_CPU="$(sed -n 's/^model name.*: //p' /proc/cpuinfo 2>/dev/null | head -1 || true)"
+BENCH_COMMIT="$(git describe --always --dirty --exclude '*')"
+export BENCH_CPU BENCH_COMMIT BENCH_QDRANT="$image"
+uv run python scripts/_benchmark_rag.py "$@"

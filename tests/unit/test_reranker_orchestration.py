@@ -147,3 +147,32 @@ async def test_translation_uses_the_glossary_terms():
     orchestrator = _orchestrator("What does it include?")
     await orchestrator._translate("¿Qué incluye?")
     assert "equivalencias" not in orchestrator._inference.messages[0].content  # type: ignore[attr-defined]
+
+
+class _FakeEmbeddings:
+    async def embed_dense(self, texts, *, is_query=False):
+        return [[0.0] for _ in texts]
+
+    async def embed_sparse(self, texts):
+        return [None for _ in texts]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("score", "expected"), [(0.5, ["a", "b"]), (0.001, [])])
+async def test_query_answers_with_the_retrieved_chunks_or_abstains(monkeypatch, score, expected):
+    async def search(*args, **kwargs):
+        return [_chunk("a", "uno", score=score), _chunk("b", "dos", score=score)]
+
+    monkeypatch.setattr("packages.rag.orchestrator.hybrid_search", search)
+    inference = _FakeInference("Es uno.")
+    orchestrator = HybridRagOrchestrator(
+        None,  # type: ignore[arg-type]
+        "c",
+        _FakeEmbeddings(),  # type: ignore[arg-type]
+        inference,  # type: ignore[arg-type]
+    )
+    assert [c.chunk_id for c in await orchestrator.retrieve("¿cuál?")] == expected
+    answer = await orchestrator.query("¿cuál?")
+    assert [s.chunk_id for s in answer.sources] == expected
+    assert answer.insufficient_evidence is not bool(expected)
+    assert bool(inference.messages) is bool(expected)  # sin evidencia no se llama al modelo

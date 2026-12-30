@@ -300,6 +300,17 @@ class HybridRagOrchestrator:
         filters: dict | None = None,
         top_k: int = 8,
     ) -> RagAnswer:
+        return await self.answer(query, await self.retrieve(query, filters=filters, top_k=top_k))
+
+    async def retrieve(
+        self,
+        query: str,
+        *,
+        filters: dict | None = None,
+        top_k: int = 8,
+    ) -> list[RetrievedChunk]:
+        """Los fragmentos que verá el modelo, del más al menos relevante; ninguno si la
+        búsqueda no llega al mínimo de evidencia."""
         fetch_k = top_k * self._rerank_fetch_multiplier if self._reranker else top_k
         retrieved, dense, sparse = await self._search(query, top_k=fetch_k, filters=filters)
         translated_query = await self._translate(query) if self._translate_queries else None
@@ -313,16 +324,7 @@ class HybridRagOrchestrator:
 
         best_score = max((c.score for c in retrieved[:1] + translated[:1]), default=0.0)
         if best_score < self._min_evidence_score:
-            return RagAnswer(
-                answer="",
-                sources=[],
-                confidence=0.0,
-                insufficient_evidence=True,
-                warning=(
-                    "No se encontró evidencia suficiente en la documentación indexada "
-                    "para responder con confianza a esta pregunta."
-                ),
-            )
+            return []
 
         scope = (filters or {}).get("scope") or {}
         own: list[RetrievedChunk] = []
@@ -353,8 +355,21 @@ class HybridRagOrchestrator:
         if own:
             retrieved = _reserve_scoped(retrieved[:top_k], own, limit=SCOPED_RESERVED_CHUNKS)
 
-        deduplicated = _deduplicate(retrieved)
-        budgeted = _apply_context_budget(deduplicated, self._max_context_chars)
+        return _apply_context_budget(_deduplicate(retrieved), self._max_context_chars)
+
+    async def answer(self, query: str, budgeted: list[RetrievedChunk]) -> RagAnswer:
+        """Responde solo con esos fragmentos, o se abstiene."""
+        if not budgeted:
+            return RagAnswer(
+                answer="",
+                sources=[],
+                confidence=0.0,
+                insufficient_evidence=True,
+                warning=(
+                    "No se encontró evidencia suficiente en la documentación indexada "
+                    "para responder con confianza a esta pregunta."
+                ),
+            )
 
         context_block = _build_context_block(budgeted)
         model = select_normal_model(context_block, powerful_model=self._powerful_model)

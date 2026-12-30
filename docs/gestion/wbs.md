@@ -45,6 +45,7 @@ Leyenda de estado: hecho, en curso, pendiente, retirado.
 | 6.5 | Integración continua | ruff, pyright, pytest, shellcheck y `docker compose config` | hecho | `.github/workflows/ci.yml` |
 | **7** | **Validación y transición** | | | |
 | 7.1 | Benchmarks del sistema | RAG, traducción, actas y documentos medidos en la L4 | hecho | [BENCHMARKS.md](../BENCHMARKS.md) |
+| 7.1.1 | Evaluación del RAG con conjunto etiquetado | 47 preguntas con respuesta y 16 sin ella sobre documentos ficticios; recall@k, MRR, abstención y fidelidad | hecho | [EVALUACION-RAG.md](../EVALUACION-RAG.md), `scripts/benchmark-rag` |
 | 7.2 | Pruebas con usuarios (UAT) | 5 participantes, ahorro de tiempo y escala SUS | pendiente | [UAT.md](../UAT.md) |
 | 7.3 | Demo de la defensa | Guion con proyecto ficticio | hecho | [DEMO.md](../DEMO.md) |
 | 7.4 | Paso a producción | Piloto, formación y traspaso a operación | pendiente | [plan.md](plan.md), [raid.md](raid.md) |

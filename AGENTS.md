@@ -24,7 +24,8 @@ Esta regla va antes que las demás: cada cambio es un entregable de un proyecto 
 * El plan vivo está en OpenProject. [plan.md](docs/gestion/plan.md) es una foto: separa lo
   real (historial de git) de lo estimado y no inventes fechas.
 * Mide antes de decidir. Si cambias el modelo, el prompt del RAG, la recuperación o la
-  traducción, lanza `scripts/benchmark-jarvis` y versiona el JSON en `docs/benchmarks/`.
+  traducción, lanza `scripts/benchmark-jarvis` o, sin la pila en marcha, `scripts/benchmark-rag`,
+  y versiona el JSON en `docs/benchmarks/`.
 * Nada se marca como hecho sin comprobarlo. En [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)
   cada criterio verificado dice cómo se verificó.
 
