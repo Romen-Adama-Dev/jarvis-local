@@ -336,6 +336,30 @@ def test_topics_and_methodologies_written_by_remember_join_the_tree(vault):
     assert red.remember(vault, "scrum", "La retro va antes", day).parent.name == "Scrum"
 
 
+def test_topics_branch_is_rewritten_when_its_last_topic_is_deleted(vault):
+    snap = _snapshot(vault)
+    red.write_pages(vault, red.build_pages(snap), snap)
+    branch = vault / f"{red.BRANCHES['temas'][0]}.md"
+    assert not branch.exists()  # sin temas no se crea la rama
+
+    topic = red.remember(vault, "Viajes", "Hotel cerca de la oficina", new="tema")
+    snap = _snapshot(vault)
+    red.write_pages(vault, red.build_pages(snap), snap)
+    assert "💡 Viajes" in branch.read_text()
+    branch.write_text(branch.read_text() + "\nMi nota a mano.\n", encoding="utf-8")
+
+    topic.unlink()
+    snap = _snapshot(vault)
+    red.write_pages(vault, red.build_pages(snap), snap)
+    text = branch.read_text()
+    assert _links(text) == {red.BRANCHES["conocimiento"][0]}  # solo queda el enlace al padre
+    assert "- Ninguno todavía." in text and text.endswith("Mi nota a mano.\n")
+    knowledge = (vault / f"{red.BRANCHES['conocimiento'][0]}.md").read_text()
+    assert red.BRANCHES["temas"][0] in _links(knowledge)  # sigue colgando de su rama
+    snap = _snapshot(vault)
+    assert red.write_pages(vault, red.build_pages(snap), snap) == 0
+
+
 def test_directives_are_mirrored_and_not_rememberable(vault, tmp_path):
     workspace = tmp_path / "workspace"
     workspace.mkdir()

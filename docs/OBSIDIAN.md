@@ -166,7 +166,8 @@ Dónde escribir cada cosa:
 
 Lo que hay entre `<!-- jarvis:red:start -->` y `<!-- jarvis:red:end -->` se regenera;
 *Memoria de Jarvis* en OpenProject se sobrescribe desde Obsidian. Nada se borra solo: si
-quitas algo de OpenProject, su nota se queda hasta que la borres.
+quitas algo de OpenProject, su nota se queda hasta que la borres. Al borrar un tema, la nota
+`🗂 Temas` se reescribe en la siguiente pasada, también cuando era el último.
 
 ### Un solo árbol, unido por nexos
 
