@@ -164,6 +164,7 @@ class Snapshot:
     methods: dict[str, str] = field(default_factory=dict)  # metodología -> reglas
     project_methods: dict[str, list[str]] = field(default_factory=dict)
     topics: list[str] = field(default_factory=list)
+    has_topics_note: bool = False  # la nota de la rama ya existe, aunque no queden temas
     has_directives: bool = False
     glossary: tuple = ()  # packages.glossary.Term, por ámbito
     plans: dict = field(default_factory=dict)  # proyecto -> plan.ProjectPlan
@@ -484,6 +485,7 @@ def _read_knowledge(snap: Snapshot, vault: Path, memory: str) -> None:
         if ids:
             snap.project_methods[project] = [names.get(i, i) for i in ids]
     snap.topics = _existing_names(vault, f"{TOPICS_DIR}/💡 *.md", "💡")
+    snap.has_topics_note = (vault / f"{BRANCHES['temas'][0]}.md").exists()
     from packages.glossary import load
 
     snap.glossary = load()
@@ -1169,6 +1171,9 @@ def build_pages(snap: Snapshot) -> list[Page]:
             _note(path, front, [f"# {_label(path)}", "", f"Tema de {link(BRANCHES['temas'][0])}"])
         )
         branch_lines.setdefault("temas", []).append(f"- {link(path)}")
+    if snap.has_topics_note:
+        # Al borrar el último tema hay que reescribirla: si no, sigue enlazando con él.
+        branch_lines.setdefault("temas", ["- Ninguno todavía."])
 
     # Glosario: una nota por ámbito con su tabla (packages/glossary/glosario.md).
     areas = list(dict.fromkeys(term.area for term in snap.glossary))

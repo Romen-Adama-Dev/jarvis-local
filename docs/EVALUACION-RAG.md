@@ -21,7 +21,9 @@ embeddings y búsqueda que la API, hace las preguntas, guarda un JSON en `docs/b
 reescribe la tabla de este documento. Al acabar retira el Qdrant. Necesita `uv`, Docker y Ollama
 con los dos modelos. Los modelos se usan uno detrás de otro, así que caben en 8 GB de VRAM.
 
-Con `--solo-recuperacion` no responde ni juzga: sirve para probar cambios en la búsqueda.
+Con `--solo-recuperacion` no responde ni juzga: sirve para probar cambios en la búsqueda. Con
+`--conjunto rag-ficticio-ciego` evalúa el [conjunto ciego](#conjunto-ciego) y deja la tabla de
+resultados como está.
 
 ## El conjunto
 
@@ -43,6 +45,50 @@ respuesta y los términos que debe incluir una respuesta correcta.
 | inglés | 3 | Pregunta y documento en inglés |
 | cercana, sin respuesta | 11 | El tema aparece en los documentos; el dato que se pide, no |
 | ajena, sin respuesta | 5 | No tiene nada que ver con los documentos |
+
+## Conjunto ciego
+
+Cuando un cambio se ajusta mirando las 63 preguntas, volver a medirlo con ellas no dice si sirve
+para otras. Para eso hay un segundo conjunto sobre los mismos documentos
+([rag-ficticio-ciego.json](benchmarks/casos/rag-ficticio-ciego.json)): 24 preguntas con respuesta y
+8 sin ella, con el mismo formato.
+
+```bash
+scripts/benchmark-rag --modelo qwen3.5:9b --juez qwen3:8b --conjunto rag-ficticio-ciego
+```
+
+| Tipo | directa | paráfrasis | similar | cruzada | múltiple | inglés | cercana, sin respuesta | ajena, sin respuesta |
+|---|---|---|---|---|---|---|---|---|
+| Preguntas | 5 | 5 | 5 | 4 | 3 | 2 | 6 | 2 |
+
+Se escribió el 30-12-2026, antes de abrir el diff de la PR #61 (la corrección de las abstenciones
+indebidas) y sus resultados por pregunta, y no se cambió después de medir. Es ciego respecto a ese
+cambio, con un matiz: al escribirlo ya se conocían los documentos, el primer conjunto, el análisis
+de los fallos de `main` y las cifras globales de la corrección. Falta que el propietario revise las
+preguntas. No debe usarse para ajustar la búsqueda ni el prompt; si se usa, deja de ser ciego.
+
+Dos ejecuciones sobre `main` con `qwen3.5:9b` y `qwen3:8b` de juez (GTX 1070; los JSON llevan el
+commit `26034bb-dirty`, que añade el conjunto y la opción `--conjunto`):
+
+| Métrica | 1.ª | 2.ª |
+|---|---|---|
+| recall@8 y MRR de la configuración actual | 1,00 y 0,93 | 1,00 y 0,93 |
+| Respuestas correctas | 23/24 | 22/24 |
+| Abstención correcta | 8/8 | 8/8 |
+| Abstención indebida | 1/24 | 2/24 |
+| Respuestas que citan un fragmento o documento | 19/23 | 17/22 |
+| Citas que apuntan a la evidencia | 19/19 | 19/20 |
+| Cifras que están en el contexto | 31/32 | 37/37 |
+| Afirmaciones respaldadas según el juez | 37/43 (86 %) | 43/48 (90 %) |
+| Latencia de la respuesta, mediana y p95 | 5,0 y 16,0 s | 4,7 y 8,0 s |
+| Datos | [1.ª](benchmarks/rag-ficticio-ciego-2026-12-30T12-44-44.json) | [2.ª](benchmarks/rag-ficticio-ciego-2026-12-30T13-05-55.json) |
+
+El juez acepta las 18 frases literales del control y rechaza 15 de las 18 alteradas, en las dos
+ejecuciones.
+
+Los tres fallos son abstenciones indebidas. Este conjunto resulta más fácil que el primero: la
+búsqueda trae toda la evidencia entre los cinco primeros fragmentos y `main` acierta 22 o 23 de 24,
+así que queda poco margen para ver una mejora. Con 24 preguntas, una o dos de diferencia son ruido.
 
 ## Qué mide cada métrica
 
@@ -110,6 +156,23 @@ Las cifras son de la búsqueda y el prompt de `main` en `6529fee` (el sufijo `-d
 cambios de la propia PR, que separan `retrieve` y `answer` sin cambiar lo que hacen). El reranker
 va en CPU y la máquina estaba compartida con otras tareas, así que los tiempos son orientativos. El
 JSON guarda la carga de CPU al empezar y al acabar.
+
+### Latencia de recuperación corregida
+
+En la columna «Mediana por pregunta» de la tabla de arriba, la configuración actual se cronometró
+sobre las 63 preguntas y las otras tres sobre las 47 con respuesta. Ahora las cuatro se miden sobre
+las mismas 47, y las 16 sin respuesta se recuperan aparte. Repetida solo la búsqueda el 30-12-2026
+en la misma máquina ([datos](benchmarks/rag-ficticio-2026-12-30T13-23-17.json)):
+
+| Recuperación | recall@8 | MRR | Mediana por pregunta (47) |
+|---|---|---|---|
+| Híbrida sola | 0,95 | 0,70 | 0,02 s |
+| Híbrida + reranker | 0,88 | 0,68 | 2,59 s |
+| Híbrida + traducción | 0,93 | 0,74 | 0,85 s |
+| Híbrida + traducción + reranker (la actual) | 0,99 | 0,78 | 4,78 s |
+
+Los tiempos no se pueden comparar uno a uno con los del 24-12-2026, porque la carga de la máquina
+era otra.
 
 ### Repetición
 
@@ -333,3 +396,8 @@ sample by hand puts it at about 94 %, against 93 % before. The system now stays 
 so a reasoning mistake is more likely to reach the user. With `qwen3:8b` (one run each) correct
 answers rose from 40 to 45, but it cites its sources far less and made up one answer in the
 separate cases.
+
+A second, held-out set (24 answerable and 8 unanswerable questions) was written before looking at
+the diff of the pending abstention fix. On `main`, two runs gave 23/24 and 22/24 correct answers and
+8/8 correct abstentions. It is easier than the first set, so it leaves little room to show an
+improvement.

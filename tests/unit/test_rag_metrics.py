@@ -125,7 +125,8 @@ def test_wilson_is_wide_with_few_cases():
 # --- El conjunto etiquetado ----------------------------------------------------------------
 
 
-def test_every_evidence_fits_in_one_chunk_of_a_single_document():
+@pytest.mark.parametrize("name", ["rag-ficticio", "rag-ficticio-ciego"])
+def test_every_evidence_fits_in_one_chunk_of_a_single_document(name):
     """Si alguien edita el corpus o cambia el troceado, las etiquetas tienen que seguir
     apuntando a algo: una evidencia partida entre dos fragmentos no se podría recuperar."""
     chunks = [
@@ -136,7 +137,7 @@ def test_every_evidence_fits_in_one_chunk_of_a_single_document():
         )
     ]
     documents = {name for name, _ in chunks}
-    cases = json.loads((CASES / "rag-ficticio.json").read_text(encoding="utf-8"))
+    cases = json.loads((CASES / f"{name}.json").read_text(encoding="utf-8"))
     ids = [case["id"] for case in cases["dentro"] + cases["fuera"]]
     assert len(ids) == len(set(ids))
     for case in cases["dentro"]:
