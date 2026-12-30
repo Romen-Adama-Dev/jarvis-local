@@ -91,6 +91,7 @@ proyecto → Miembros). El admin se añade solo a cada proyecto que crea Jarvis.
 |---|---|
 | Jarvis dice "OpenProject no está configurado" | Falta el perfil `pm` o el servicio `init` no generó `openproject_api_key`: `docker compose up -d`. |
 | "OpenProject rechazó la clave de API" | Se borró el volumen o la base: `docker compose up -d openproject-setup` vuelve a registrar la clave. |
+| "Jarvis no tiene permiso para esto en OpenProject" | La clave vale, pero su usuario no ve paquetes de trabajo en ningún proyecto: añádelo como miembro del proyecto. |
 | `openproject-setup` falla | `docker compose logs openproject-setup`. Se puede relanzar sin riesgo: todo lo que hace es idempotente. |
 | La web responde "Invalid host_name configuration" | Entraste por un nombre que no es el de Tailscale ni `127.0.0.1:8090`. Si cambiaste `TAILSCALE_HOSTNAME`, reinicia `openproject` y `openproject-worker`. |
 | No llegan invitaciones ni avisos | Falta la cuenta de correo (`MAIL_*`, `scripts/configure-mail`) o `MAIL_PROVIDER` no es `imap`. `docker compose up -d` recrea OpenProject con ella; `docker compose logs openproject-worker \| grep MailerJob` muestra los envíos. |
