@@ -2,7 +2,7 @@
 (docs/EVALUACION-RAG.md). Lo lanza scripts/benchmark-rag, que le deja un Qdrant temporal.
 
 Indexa docs/benchmarks/casos/corpus/ con el mismo troceado, embeddings y búsqueda que la API,
-responde las preguntas de casos/rag-ficticio.json con HybridRagOrchestrator y mide la
+responde las preguntas de un conjunto de casos/ (--conjunto) con HybridRagOrchestrator y mide la
 recuperación, las respuestas, la abstención y la fidelidad. Guarda un JSON en
 docs/benchmarks/ y actualiza la tabla de docs/EVALUACION-RAG.md.
 """
@@ -49,6 +49,7 @@ COLLECTION = "evaluacion"
 TOP_K = 8  # el de la API
 CURRENT = "Híbrida + traducción + reranker (la actual)"
 CUTS = (1, 3, 5, TOP_K)
+DEFAULT_SET = "rag-ficticio"
 DOC = ROOT / "docs" / "EVALUACION-RAG.md"
 TABLE_START, TABLE_END = "<!-- benchmark-rag:inicio -->", "<!-- benchmark-rag:fin -->"
 JUDGE_PROMPT = (
@@ -110,15 +111,25 @@ def summarize_retrieval(rows: list[dict]) -> dict:
     }
 
 
-async def bench_retrieval(orchestrator: HybridRagOrchestrator, cases: list[dict]) -> dict:
-    rows, times = [], []
+async def bench_retrieval_rows(
+    orchestrator: HybridRagOrchestrator, cases: list[dict], times: list[float] | None = None
+) -> list[dict]:
+    """Recupera los fragmentos de cada pregunta; si recibe `times`, anota lo que tarda."""
+    rows = []
     for case in cases:
         start = time.perf_counter()
         chunks = await orchestrator.retrieve(case["pregunta"], top_k=TOP_K)
-        times.append(time.perf_counter() - start)
+        if times is not None:
+            times.append(time.perf_counter() - start)
         found = [(chunk.filename, chunk.text) for chunk in chunks]
         ranks = metrics.evidence_ranks(found, case.get("evidencia", []))
         rows.append({"caso": case, "fragmentos": chunks, "posiciones": ranks})
+    return rows
+
+
+async def bench_retrieval(orchestrator: HybridRagOrchestrator, cases: list[dict]) -> dict:
+    times: list[float] = []
+    rows = await bench_retrieval_rows(orchestrator, cases, times)
     inside = [row for row in rows if row["posiciones"]]
     kinds = dict.fromkeys(row["caso"]["tipo"] for row in inside)
     return {
@@ -372,7 +383,7 @@ def write_table(markdown: str) -> None:
 
 
 async def run(args: argparse.Namespace) -> None:
-    cases = json.loads((CASES / "rag-ficticio.json").read_text(encoding="utf-8"))
+    cases = json.loads((CASES / f"{args.conjunto}.json").read_text(encoding="utf-8"))
     inside, outside = cases["dentro"], cases["fuera"]
     cache = str(Path(os.environ.get("JARVIS_MODELS_DIR", ROOT / ".cache")) / "fastembed")
     client = AsyncQdrantClient(url=os.environ["QDRANT_URL"])
@@ -400,6 +411,7 @@ async def run(args: argparse.Namespace) -> None:
             "carga_cpu": [round(os.getloadavg()[0], 1)],
         },
         "conjunto": {
+            "nombre": args.conjunto,
             "documentos": len(list((CASES / "corpus").glob("*.md"))),
             "fragmentos": chunks,
             "con_respuesta": len(inside),
@@ -416,8 +428,11 @@ async def run(args: argparse.Namespace) -> None:
     await provider.generate("hola")  # carga del modelo, fuera de la medida
     translated = orchestrator(translate_queries=True)
     retrieval["Híbrida + traducción"] = await bench_retrieval(translated, inside)
-    retrieval[CURRENT] = await bench_retrieval(current, inside + outside)
-    rows = retrieval[CURRENT]["filas"]
+    retrieval[CURRENT] = await bench_retrieval(current, inside)
+    # Las preguntas sin respuesta se recuperan aparte: hacen falta para responderlas, pero no
+    # entran en la latencia, que así compara las cuatro configuraciones con la misma carga.
+    unanswerable = await bench_retrieval_rows(current, outside)
+    rows = retrieval[CURRENT]["filas"] + unanswerable
     report["recuperacion"] = {
         name: {k: v for k, v in result.items() if k != "filas"}
         for name, result in retrieval.items()
@@ -444,13 +459,15 @@ async def run(args: argparse.Namespace) -> None:
     await client.close()
 
     stamp = report["fecha"].replace(":", "-").removesuffix("+00-00")
-    report["archivo"] = f"rag-ficticio-{stamp}.json"
+    report["archivo"] = f"{args.conjunto}-{stamp}.json"
     args.salida.mkdir(parents=True, exist_ok=True)
     out = args.salida / report["archivo"]
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     markdown = table(report)
     print(f"\n{markdown}\n\nGuardado en {out}")
-    if args.salida == ROOT / "docs" / "benchmarks" and not args.solo_recuperacion:
+    # La tabla de la documentación es la del conjunto por defecto; las demás se copian a mano.
+    official = args.salida == ROOT / "docs" / "benchmarks" and args.conjunto == DEFAULT_SET
+    if official and not args.solo_recuperacion:
         write_table(markdown)
 
 
@@ -459,6 +476,12 @@ def main() -> None:
     parser.add_argument("--modelo", default=primary_model(), help="modelo que responde")
     parser.add_argument(
         "--juez", default="", help="modelo que juzga la fidelidad (vacío: sin juez)"
+    )
+    parser.add_argument(
+        "--conjunto",
+        default=DEFAULT_SET,
+        choices=[DEFAULT_SET, f"{DEFAULT_SET}-ciego"],
+        help="preguntas de docs/benchmarks/casos/ que se evalúan",
     )
     parser.add_argument("--solo-recuperacion", action="store_true")
     parser.add_argument("--salida", type=Path, default=ROOT / "docs" / "benchmarks")
