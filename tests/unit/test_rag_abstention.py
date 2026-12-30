@@ -2,7 +2,14 @@ import re
 
 import pytest
 
-from packages.rag.orchestrator import _SYSTEM_PROMPT, _abstention
+from packages.inference.base import InferenceResult
+from packages.rag.orchestrator import (
+    _SYSTEM_PROMPT,
+    HybridRagOrchestrator,
+    _abstention,
+    _clean_answer,
+)
+from packages.rag.store import RetrievedChunk
 
 
 def test_mark_is_detected_and_removed():
@@ -78,3 +85,61 @@ def test_the_verdict_is_removed_even_if_sources_follow():
 def test_the_prompt_asks_for_the_lines_the_parser_understands():
     lines = re.findall(r"«(EVIDENCIA: \w+)»", _SYSTEM_PROMPT)
     assert [_abstention(f"Texto.\n{line}")[0] for line in lines] == [False, True]
+
+
+@pytest.mark.parametrize(
+    ("raw", "clean"),
+    [
+        (
+            "Se llama al 4100.\n\n<Fragmento 1 · guia.md · Avisos>\nTexto.\n</Fragmento 1>",
+            "Se llama al 4100.\n\n[Fragmento 1 · guia.md · Avisos]\nTexto.",
+        ),
+        ("<fragmento-1> Se llama al 4100. </fragmento-1>", "[Fragmento 1] Se llama al 4100."),
+        ("Dura tres meses <Fragmento_2>.", "Dura tres meses [Fragmento 2]."),
+        ("<contexto>\nTexto.\n</contexto>\n\nSon cinco minutos.", "Texto.\n\nSon cinco minutos."),
+        ("Cada seis horas (<contexto>: Fragmento 1).", "Cada seis horas (Fragmento 1)."),
+        ("Un día libre (<contexto>, Fragmento 3).", "Un día libre (Fragmento 3)."),
+        ("<fragmento>\nTexto.\n</fragmento>", "Texto."),
+    ],
+)
+def test_context_tags_are_removed_and_numbered_ones_stay_as_citations(raw, clean):
+    assert _clean_answer(raw) == clean
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "La condición es SPI < 1 y CPI > 0,9 [Fragmento 2].",
+        "Responde en español: es lo que pide el anuncio.",
+        "El campo <fragmentos> del formulario es obligatorio.",
+    ],
+)
+def test_ordinary_answers_are_not_touched(text):
+    assert _clean_answer(text) == text
+
+
+@pytest.mark.parametrize(
+    "echo",
+    [line for line in _SYSTEM_PROMPT.split(". ") if len(line) >= 40],
+)
+def test_instructions_copied_from_the_prompt_are_removed(echo):
+    assert _clean_answer(f"A las diez.\n\n{echo}:") == "A las diez."
+
+
+class _Router:
+    def __init__(self, text: str) -> None:
+        self._text = text
+
+    async def chat(self, *args, **kwargs) -> InferenceResult:
+        return InferenceResult(self._text, "falso", "falso", 0, 0, 0.0)
+
+
+@pytest.mark.parametrize(
+    "raw", ["EVIDENCIA: INSUFICIENTE", "<contexto>\n</contexto>\nEVIDENCIA: INSUFICIENTE"]
+)
+async def test_an_abstention_is_never_empty(raw):
+    orchestrator = HybridRagOrchestrator(None, "c", None, _Router(raw))  # type: ignore[arg-type]
+    chunk = RetrievedChunk("1", "d", "c", "acme.md", None, None, "Acme Corp.", 0.5)
+    result = await orchestrator.answer("¿Cuánto cuesta?", [chunk])
+    assert result.insufficient_evidence
+    assert result.answer

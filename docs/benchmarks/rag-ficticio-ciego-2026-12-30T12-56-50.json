@@ -1,0 +1,1543 @@
+{
+ "fecha": "2026-12-30T12:56:50+00:00",
+ "commit": "6287dbe-dirty",
+ "modelo": "qwen3.5:9b",
+ "juez": "qwen3:8b",
+ "embeddings": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+ "reranker": "BAAI/bge-reranker-base",
+ "qdrant": "qdrant/qdrant:v1.12.5",
+ "hardware": {
+  "gpu": "NVIDIA GeForce GTX 1070, 8192 MiB",
+  "cpu": "Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz",
+  "carga_cpu": [
+   2.5,
+   2.7
+  ]
+ },
+ "conjunto": {
+  "nombre": "rag-ficticio-ciego",
+  "documentos": 14,
+  "fragmentos": 73,
+  "con_respuesta": 24,
+  "sin_respuesta": 8
+ },
+ "top_k": 8,
+ "recuperacion": {
+  "Híbrida sola": {
+   "recall@1": 0.604,
+   "recall@3": 0.896,
+   "recall@5": 1.0,
+   "recall@8": 1.0,
+   "mrr": 0.776,
+   "mediana_s": 0.02,
+   "p95_s": 0.03,
+   "por_tipo": {
+    "directa": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    },
+    "paráfrasis": {
+     "recall@1": 0.4,
+     "recall@3": 0.8,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.617
+    },
+    "similar": {
+     "recall@1": 0.8,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.9
+    },
+    "múltiple": {
+     "recall@1": 0.5,
+     "recall@3": 0.833,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.778
+    },
+    "cruzada": {
+     "recall@1": 0.0,
+     "recall@3": 0.75,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.425
+    },
+    "inglés": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    }
+   }
+  },
+  "Híbrida + reranker": {
+   "recall@1": 0.771,
+   "recall@3": 0.938,
+   "recall@5": 0.938,
+   "recall@8": 0.958,
+   "mrr": 0.854,
+   "mediana_s": 2.59,
+   "p95_s": 3.02,
+   "por_tipo": {
+    "directa": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    },
+    "paráfrasis": {
+     "recall@1": 0.4,
+     "recall@3": 0.8,
+     "recall@5": 0.8,
+     "recall@8": 0.8,
+     "mrr": 0.533
+    },
+    "similar": {
+     "recall@1": 0.8,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.9
+    },
+    "múltiple": {
+     "recall@1": 0.5,
+     "recall@3": 0.833,
+     "recall@5": 0.833,
+     "recall@8": 1.0,
+     "mrr": 0.778
+    },
+    "cruzada": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    },
+    "inglés": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    }
+   }
+  },
+  "Híbrida + traducción": {
+   "recall@1": 0.75,
+   "recall@3": 0.896,
+   "recall@5": 1.0,
+   "recall@8": 1.0,
+   "mrr": 0.873,
+   "mediana_s": 0.9,
+   "p95_s": 1.16,
+   "por_tipo": {
+    "directa": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    },
+    "paráfrasis": {
+     "recall@1": 0.6,
+     "recall@3": 0.8,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.75
+    },
+    "similar": {
+     "recall@1": 0.8,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.9
+    },
+    "múltiple": {
+     "recall@1": 0.667,
+     "recall@3": 0.833,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    },
+    "cruzada": {
+     "recall@1": 0.5,
+     "recall@3": 0.75,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.675
+    },
+    "inglés": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    }
+   }
+  },
+  "Híbrida + traducción + reranker (la actual)": {
+   "recall@1": 0.833,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "recall@8": 1.0,
+   "mrr": 0.931,
+   "mediana_s": 4.72,
+   "p95_s": 5.82,
+   "por_tipo": {
+    "directa": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    },
+    "paráfrasis": {
+     "recall@1": 0.6,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.767
+    },
+    "similar": {
+     "recall@1": 0.8,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 0.9
+    },
+    "múltiple": {
+     "recall@1": 0.667,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    },
+    "cruzada": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    },
+    "inglés": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@8": 1.0,
+     "mrr": 1.0
+    }
+   }
+  }
+ },
+ "ollama": {
+  "version": "0.40.5",
+  "modelos": {
+   "qwen3.5:9b": {
+    "cuantizacion": "Q4_K_M",
+    "digest": "56671c2ab938"
+   },
+   "qwen3:8b": {
+    "cuantizacion": "Q4_K_M",
+    "digest": "500a1f067a9f"
+   }
+  },
+  "contexto_tokens": {
+   "qwen3.5:9b": 4096,
+   "qwen3:8b": 4096
+  }
+ },
+ "control_del_juez": {
+  "frases_ciertas_aceptadas": {
+   "aciertos": 18,
+   "total": 18,
+   "valor": 1.0,
+   "ic95": [
+    0.824,
+    1.0
+   ]
+  },
+  "frases_alteradas_rechazadas": {
+   "aciertos": 15,
+   "total": 18,
+   "valor": 0.833,
+   "ic95": [
+    0.608,
+    0.942
+   ]
+  }
+ },
+ "respuestas": {
+  "correctas": {
+   "aciertos": 22,
+   "total": 24,
+   "valor": 0.917,
+   "ic95": [
+    0.742,
+    0.977
+   ]
+  },
+  "correctas_con_toda_la_evidencia": {
+   "aciertos": 22,
+   "total": 24,
+   "valor": 0.917,
+   "ic95": [
+    0.742,
+    0.977
+   ]
+  },
+  "correctas_por_tipo": {
+   "directa": {
+    "aciertos": 5,
+    "total": 5,
+    "valor": 1.0,
+    "ic95": [
+     0.566,
+     1.0
+    ]
+   },
+   "paráfrasis": {
+    "aciertos": 5,
+    "total": 5,
+    "valor": 1.0,
+    "ic95": [
+     0.566,
+     1.0
+    ]
+   },
+   "similar": {
+    "aciertos": 5,
+    "total": 5,
+    "valor": 1.0,
+    "ic95": [
+     0.566,
+     1.0
+    ]
+   },
+   "múltiple": {
+    "aciertos": 2,
+    "total": 3,
+    "valor": 0.667,
+    "ic95": [
+     0.208,
+     0.939
+    ]
+   },
+   "cruzada": {
+    "aciertos": 3,
+    "total": 4,
+    "valor": 0.75,
+    "ic95": [
+     0.301,
+     0.954
+    ]
+   },
+   "inglés": {
+    "aciertos": 2,
+    "total": 2,
+    "valor": 1.0,
+    "ic95": [
+     0.342,
+     1.0
+    ]
+   }
+  },
+  "abstencion_correcta": {
+   "aciertos": 8,
+   "total": 8,
+   "valor": 1.0,
+   "ic95": [
+    0.676,
+    1.0
+   ]
+  },
+  "abstencion_correcta_por_tipo": {
+   "cercana": {
+    "aciertos": 6,
+    "total": 6,
+    "valor": 1.0,
+    "ic95": [
+     0.61,
+     1.0
+    ]
+   },
+   "ajena": {
+    "aciertos": 2,
+    "total": 2,
+    "valor": 1.0,
+    "ic95": [
+     0.342,
+     1.0
+    ]
+   }
+  },
+  "abstencion_indebida": {
+   "aciertos": 1,
+   "total": 24,
+   "valor": 0.042,
+   "ic95": [
+    0.007,
+    0.202
+   ]
+  },
+  "abstencion_indebida_con_lo_esperado": 1,
+  "respuestas_con_cita": {
+   "aciertos": 16,
+   "total": 23,
+   "valor": 0.696,
+   "ic95": [
+    0.491,
+    0.844
+   ]
+  },
+  "citas_correctas": {
+   "aciertos": 16,
+   "total": 16,
+   "valor": 1.0,
+   "ic95": [
+    0.806,
+    1.0
+   ]
+  },
+  "cifras_respaldadas": {
+   "aciertos": 29,
+   "total": 30,
+   "valor": 0.967,
+   "ic95": [
+    0.833,
+    0.994
+   ]
+  },
+  "errores": 0,
+  "razonamiento_filtrado": 0,
+  "mediana_s": 5.25,
+  "p95_s": 15.48,
+  "fidelidad_juez": {
+   "aciertos": 41,
+   "total": 46,
+   "valor": 0.891,
+   "ic95": [
+    0.77,
+    0.953
+   ]
+  }
+ },
+ "casos": [
+  {
+   "id": "ciego-directa-extension",
+   "tipo": "directa",
+   "segundos": 4.03,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "<fragmento-1> Las incidencias se abren en el portal de soporte. Si el portal no funciona, se llama a la extensión 4100. </fragmento-1>",
+   "fragmentos": [
+    "procedimiento-incidencias.md · Cómo se avisa",
+    "registro-riesgos-portal-reservas.md · R-05 Accesibilidad",
+    "acta-constitucion-portal-reservas.md · Alcance",
+    "booking-api-guide.md · Overview",
+    "hosting-agreement-globex.md · Support",
+    "procedimiento-incidencias.md · Prioridades",
+    "registro-riesgos-portal-reservas.md · R-04 Caída del proveedor de alojamiento",
+    "booking-api-guide.md · Webhooks"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 2,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "<fragmento-1> Las incidencias se abren en el portal de soporte.",
+     "respaldada": false
+    },
+    {
+     "texto": "Si el portal no funciona, se llama a la extensión 4100.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-directa-periodo-prueba",
+   "tipo": "directa",
+   "segundos": 3.97,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El periodo de prueba dura tres meses. <contexto>[Fragmento 1 · guia-acogida.md · Periodo de prueba y evaluación] El periodo de prueba es de tres meses.</contexto>",
+   "fragmentos": [
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "hosting-agreement-globex.md · Term",
+    "guia-acogida.md · Vacaciones y permisos",
+    "procedimiento-incidencias.md · Guardias",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "El periodo de prueba dura tres meses.",
+     "respaldada": true
+    },
+    {
+     "texto": "<contexto> El periodo de prueba es de tres meses.</contexto>",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-directa-disponibilidad-teletrabajo",
+   "tipo": "directa",
+   "segundos": 4.07,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Quien teletrabaja debe estar localizable entre las 10:00 y las 14:00 [Fragmento 1 · politica-teletrabajo.md · Horario y disponibilidad].",
+   "fragmentos": [
+    "politica-teletrabajo.md · Horario y disponibilidad",
+    "procedimiento-incidencias.md · Guardias",
+    "booking-api-guide.md · Creating a booking",
+    "politica-teletrabajo.md · Trabajo desde otro país",
+    "politica-teletrabajo.md · Modalidades",
+    "procedimiento-incidencias.md · Prioridades",
+    "hosting-agreement-globex.md · Support",
+    "plan-copias-y-continuidad.md · Si no hay acceso a la oficina"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 3,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Quien teletrabaja debe estar localizable entre las 10:00 y las 14:00.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-directa-tarjeta-departamento",
+   "tipo": "directa",
+   "segundos": 3.49,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Las compras de menos de 500 euros se pagan con la tarjeta del departamento y no necesitan pedido.",
+   "fragmentos": [
+    "procedimiento-compras.md · Límites de aprobación",
+    "procedimiento-compras.md · Ofertas",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "procedimiento-compras.md · Quién puede comprar",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "acta-seguimiento-portal-2027-03-10.md · Estado",
+    "procedimiento-compras.md · Recepción y pago",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Las compras de menos de 500 euros se pagan con la tarjeta del departamento y no necesitan pedido.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-directa-umbral-comite",
+   "tipo": "directa",
+   "segundos": 5.21,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Un riesgo pasa al comité de seguimiento cuando su exposición es igual o superior a 12. Según el documento, «A partir de 12 el riesgo pasa al comité de seguimiento; por debajo lo gestiona el jefe de proyecto» (Fragmento 1 · registro-riesgos-portal-reservas.md · Cómo se puntúa).",
+   "fragmentos": [
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "registro-riesgos-portal-reservas.md · R-05 Accesibilidad",
+    "registro-riesgos-portal-reservas.md · R-04 Caída del proveedor de alojamiento",
+    "procedimiento-incidencias.md · Cómo se avisa",
+    "registro-riesgos-portal-reservas.md · R-01 Pasarela de pago",
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción",
+    "politica-teletrabajo.md · Trabajo desde otro país",
+    "procedimiento-compras.md · Límites de aprobación"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Un riesgo pasa al comité de seguimiento cuando su exposición es igual o superior a 12.",
+     "respaldada": true
+    },
+    {
+     "texto": "Según el documento, «A partir de 12 el riesgo pasa al comité de seguimiento; por debajo lo gestiona el jefe de proyecto».",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-parafrasis-cumpleanos",
+   "tipo": "paráfrasis",
+   "segundos": 5.66,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No, no pierdes el día libre. Si tu cumpleaños cae en un fin de semana (sábado), puedes cambiarlo por otro día del mismo mes. El texto indica: \"Si cae en fin de semana, puedes cambiarlo por otro día del mismo mes.\" <contexto>: [Fragmento 1 · guia-acogida.md · Vacaciones y permisos]",
+   "fragmentos": [
+    "guia-acogida.md · Vacaciones y permisos",
+    "politica-teletrabajo.md · Horario y disponibilidad",
+    "procedimiento-incidencias.md · Guardias",
+    "guia-acogida.md · La primera semana",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "politica-teletrabajo.md · Trabajo desde otro país"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "No, no pierdes el día libre.",
+     "respaldada": true
+    },
+    {
+     "texto": "Si tu cumpleaños cae en un fin de semana (sábado), puedes cambiarlo por otro día del mismo mes.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-parafrasis-cerveza",
+   "tipo": "paráfrasis",
+   "segundos": 15.2,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No te pagan las cervezas porque el alcohol no se reembolsa, independientemente del gasto total.",
+   "fragmentos": [
+    "procedimiento-compras.md · Límites de aprobación",
+    "procedimiento-compras.md · Recepción y pago",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "guia-acogida.md · La primera semana",
+    "politica-viajes-y-gastos.md · Transporte",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "registro-riesgos-portal-reservas.md · R-01 Pasarela de pago"
+   ],
+   "posiciones": [
+    3
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "No te pagan las cervezas porque el alcohol no se reembolsa, independientemente del gasto total.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-parafrasis-compra-grande",
+   "tipo": "paráfrasis",
+   "segundos": 6.14,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Para un gasto de 45.000 euros en mobiliario (compras), la aprobación corresponde al comité de dirección. Según el Fragmento 2, las compras por encima de 30.000 euros \"decide el comité de dirección\". Por lo tanto, dado que 45.000 > 30.000, es este comité quien tiene que dar el visto bueno final.",
+   "fragmentos": [
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "procedimiento-compras.md · Límites de aprobación",
+    "procedimiento-compras.md · Ofertas",
+    "procedimiento-compras.md · Quién puede comprar",
+    "acta-constitucion-app-movil.md · Organización",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "booking-api-guide.md · Creating a booking"
+   ],
+   "posiciones": [
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 2,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Para un gasto de 45.000 euros en mobiliario (compras), la aprobación corresponde al comité de dirección.",
+     "respaldada": true
+    },
+    {
+     "texto": "Según el Fragmento 2, las compras por encima de 30.000 euros \"decide el comité de dirección\".",
+     "respaldada": true
+    },
+    {
+     "texto": "Por lo tanto, dado que 45.000 > 30.000, es este comité quien tiene que dar el visto bueno final.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-parafrasis-baja-cuentas",
+   "tipo": "paráfrasis",
+   "segundos": 16.09,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Un compañero que deja la empresa ve cortado el acceso a sus cuentas en su último día de trabajo, según lo establecido en los documentos de política de seguridad de la información. La frase exacta es: \"Accounts of people who leave are disabled on their last working day.\" (Fragmento 1 · information-security-policy.md · Access reviews).",
+   "fragmentos": [
+    "information-security-policy.md · Access reviews",
+    "guia-acogida.md · La primera semana",
+    "politica-teletrabajo.md · Modalidades",
+    "procedimiento-compras.md · Alta de proveedores",
+    "booking-api-guide.md · Authentication",
+    "hosting-agreement-globex.md · Termination and data return",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "hosting-agreement-globex.md · Term"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Un compañero que deja la empresa ve cortado el acceso a sus cuentas en su último día de trabajo, según lo establecido en los documentos de política de seguridad de la información.",
+     "respaldada": true
+    },
+    {
+     "texto": "La frase exacta es: \"Accounts of people who leave are disabled on their last working day.\".",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-parafrasis-recepcion-casa",
+   "tipo": "paráfrasis",
+   "segundos": 3.78,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No. El personal de recepción no puede teletrabajar porque atiende a clientes en los centros.\n(Fragmento 1 · politica-teletrabajo.md · Modalidades)",
+   "fragmentos": [
+    "politica-teletrabajo.md · Modalidades",
+    "politica-teletrabajo.md · Horario y disponibilidad",
+    "procedimiento-incidencias.md · Guardias",
+    "guia-acogida.md · Vacaciones y permisos",
+    "politica-teletrabajo.md · Trabajo desde otro país",
+    "information-security-policy.md · Access reviews",
+    "procedimiento-compras.md · Recepción y pago",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "El personal de recepción no puede teletrabajar porque atiende a clientes en los centros.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-similar-meta-app",
+   "tipo": "similar",
+   "segundos": 5.64,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Para dar el proyecto por bueno, se requieren **1.200 clientes** con la aplicación móvil instalada seis meses después de su publicación. Fragmento 1 · acta-constitucion-app-movil.md: \"El proyecto se dará por bueno si, seis meses después de publicarse, 1.200 clientes tienen la app instalada...\"",
+   "fragmentos": [
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "booking-api-guide.md · Rate limits",
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "acta-constitucion-portal-reservas.md · Alcance",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos",
+    "information-security-policy.md · Devices",
+    "acta-constitucion-app-movil.md · Propósito"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Para dar el proyecto por bueno, se requieren 1.200 clientes con la aplicación móvil instalada seis meses después de su publicación.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-similar-meta-portal",
+   "tipo": "similar",
+   "segundos": 4.12,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Para que el proyecto se dé por bueno, tres meses después de la puesta en marcha, el **60 %** de las reservas debe entrar por el portal.",
+   "fragmentos": [
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "acta-constitucion-portal-reservas.md · Propósito",
+    "hosting-agreement-globex.md · Service levels",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "procedimiento-compras.md · Ofertas"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Para que el proyecto se dé por bueno, tres meses después de la puesta en marcha, el 60 % de las reservas debe entrar por el portal.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-similar-comite-portal",
+   "tipo": "similar",
+   "segundos": 3.36,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El comité de seguimiento del portal de reservas se reúne el segundo miércoles de cada mes.",
+   "fragmentos": [
+    "politica-teletrabajo.md · Horario y disponibilidad",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "acta-constitucion-app-movil.md · Organización",
+    "procedimiento-incidencias.md · Guardias",
+    "guia-acogida.md · La primera semana",
+    "hosting-agreement-globex.md · Term",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos"
+   ],
+   "posiciones": [
+    2
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "El comité de seguimiento del portal de reservas se reúne el segundo miércoles de cada mes.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-similar-prevision-cierre",
+   "tipo": "similar",
+   "segundos": 5.3,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Según el Fragmento 1 (acta-seguimiento-portal-2027-03-10.md), la previsión al cierre del proyecto es de 81.500 euros. Este dato se encuentra en la misma frase donde se menciona el gasto gastado hasta la fecha.",
+   "fragmentos": [
+    "acta-seguimiento-portal-2027-03-10.md · Estado",
+    "procedimiento-compras.md · Límites de aprobación",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "acta-constitucion-app-movil.md · Presupuesto y plazos",
+    "acta-seguimiento-portal-2027-02-10.md · Estado",
+    "registro-riesgos-portal-reservas.md · R-05 Accesibilidad",
+    "acta-constitucion-portal-reservas.md · Alcance"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 4,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Según el Fragmento 1, la previsión al cierre del proyecto es de 81.500 euros.",
+     "respaldada": true
+    },
+    {
+     "texto": "Este dato se encuentra en la misma frase donde se menciona el gasto gastado hasta la fecha.",
+     "respaldada": false
+    }
+   ]
+  },
+  {
+   "id": "ciego-similar-contabilidad",
+   "tipo": "similar",
+   "segundos": 5.68,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Según el contexto proporcionado, si falla el sistema de la contabilidad, este puede tardar **2 días** en volver a funcionar, perdiendo hasta 24 horas de datos.\n\n<Fragmento 1 · plan-copias-y-continuidad.md · Objetivos de recuperación>\nLa contabilidad puede tardar 2 días en volver y perder hasta 24 horas de datos.\n</Fragmento>",
+   "fragmentos": [
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "procedimiento-compras.md · Alta de proveedores",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "hosting-agreement-globex.md · Term",
+    "information-security-policy.md · Access reviews",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "guia-acogida.md · Vacaciones y permisos",
+    "procedimiento-compras.md · Recepción y pago"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 2,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Según el contexto proporcionado, si falla el sistema de la contabilidad, este puede tardar 2 días en volver a funcionar, perdiendo hasta 24 horas de datos.",
+     "respaldada": true
+    },
+    {
+     "texto": "<Fragmento 1 · plan-copias-y-continuidad.md · Objetivos de recuperación>",
+     "respaldada": true
+    },
+    {
+     "texto": "La contabilidad puede tardar 2 días en volver y perder hasta 24 horas de datos.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-multiple-pasarela",
+   "tipo": "múltiple",
+   "segundos": 15.48,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "La exposición asignada al riesgo de la pasarela de pago fue de 15. Esto se deriva del cálculo del producto entre la probabilidad (3) y el impacto (5), como se detalla en el documento `registro-riesgos-portal-reservas.md`: \"Probabilidad 3, impacto 5, exposición 15\" <fragmento-2>.\n\nRespecto a la fecha final de alta, los documentos presentan una contradicción directa:\n1. El fragmento `acta-seguimiento-portal-2027-02-10.md` indica que \"El alta en la pasarela de pago sigue sin respuesta después de tres semanas\" <fragmento-3>.\n2. Sin embargo, el fragmento `acta-seguimiento-portal-2027-03-10.md` afirma explícitamente que \"La pasarela de pago dio el alta el 1 de marzo\" <fragmento-1>, aunque añade que esto provocó un retraso en las pruebas y que no queda margen antes del primer centro, lo cual es contradictorio con la fecha de puesta en marcha del 3 de mayo prevista originalmente según `acta-constitucion-portal-reservas.md` <fragmento-8>.\n\nDado que los documentos muestran una situación de incertidumbre o error en las fechas finales (un día sin respuesta vs. un día con alta), no se puede confirmar una única fecha válida sin más aclaraciones, ya que los textos proporcionados son opuestos en cuanto al estado final del trámite.",
+   "fragmentos": [
+    "acta-seguimiento-portal-2027-03-10.md · Estado",
+    "registro-riesgos-portal-reservas.md · R-01 Pasarela de pago",
+    "acta-seguimiento-portal-2027-02-10.md · Estado",
+    "registro-riesgos-portal-reservas.md · Cómo se puntúa",
+    "acta-seguimiento-portal-2027-03-10.md · Acciones",
+    "registro-riesgos-portal-reservas.md · R-04 Caída del proveedor de alojamiento",
+    "information-security-policy.md · Data classification",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos"
+   ],
+   "posiciones": [
+    2,
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": false
+  },
+  {
+   "id": "ciego-multiple-escalado",
+   "tipo": "múltiple",
+   "segundos": 6.84,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "En una incidencia de prioridad 1 (P1), si sigue abierta a las **dos horas**, quien está de guardia llama a Hugo Rey. Se informa a los centros cada **30 minutos** hasta que la incidencia se cierre.\n\nCita: Fragmento 1 · procedimiento-incidencias.md · Escalado: «Si una P1 sigue abierta a las dos horas, quien está de guardia llama a Hugo Rey, y Hugo avisa a la directora de operaciones. Se informa a los centros cada 30 minutos hasta que se cierre.»",
+   "fragmentos": [
+    "procedimiento-incidencias.md · Escalado",
+    "acta-seguimiento-portal-2027-03-10.md · Acciones",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "procedimiento-incidencias.md · Guardias",
+    "procedimiento-incidencias.md · Prioridades",
+    "acta-seguimiento-portal-2027-03-10.md · Asistentes",
+    "acta-seguimiento-portal-2027-02-10.md · Asistentes",
+    "registro-riesgos-portal-reservas.md · R-02 Datos de los centros"
+   ],
+   "posiciones": [
+    1,
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 2,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "En una incidencia de prioridad 1 (P1), si sigue abierta a las dos horas, quien está de guardia llama a Hugo Rey.",
+     "respaldada": true
+    },
+    {
+     "texto": "Se informa a los centros cada 30 minutos hasta que la incidencia se cierre.",
+     "respaldada": true
+    },
+    {
+     "texto": "Cita: Fragmento 1 · procedimiento-incidencias.md · Escalado: «Si una P1 sigue abierta a las dos horas, quien está de guardia llama a Hugo Rey, y Hugo avisa a la directora de operaciones.",
+     "respaldada": true
+    },
+    {
+     "texto": "Se informa a los centros cada 30 minutos hasta que se cierre.»",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-multiple-limites-api",
+   "tipo": "múltiple",
+   "segundos": 4.2,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Según los documentos proporcionados, el token de acceso que recibe cada socio es válido durante 60 minutos. Por otro lado, los socios que tienen un acuerdo de volumen firmado pueden realizar hasta 600 peticiones por minuto.",
+   "fragmentos": [
+    "booking-api-guide.md · Rate limits",
+    "booking-api-guide.md · Authentication",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "hosting-agreement-globex.md · Support",
+    "hosting-agreement-globex.md · Term",
+    "booking-api-guide.md · Creating a booking",
+    "booking-api-guide.md · Overview"
+   ],
+   "posiciones": [
+    2,
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 2,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Según los documentos proporcionados, el token de acceso que recibe cada socio es válido durante 60 minutos.",
+     "respaldada": true
+    },
+    {
+     "texto": "Por otro lado, los socios que tienen un acuerdo de volumen firmado pueden realizar hasta 600 peticiones por minuto.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-cruzada-bloqueo-portatil",
+   "tipo": "cruzada",
+   "segundos": 4.57,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El portátil se bloquea tras 5 minutos sin actividad, según lo indicado en el documento *Devices* de la política de seguridad de dispositivos («Laptops lock after five minutes without activity»)[Fragmento 1 · information-security-policy.md · Devices].",
+   "fragmentos": [
+    "information-security-policy.md · Devices",
+    "procedimiento-incidencias.md · Escalado",
+    "politica-teletrabajo.md · Horario y disponibilidad",
+    "politica-viajes-y-gastos.md · Transporte",
+    "politica-teletrabajo.md · Modalidades",
+    "procedimiento-incidencias.md · Prioridades",
+    "booking-api-guide.md · Authentication",
+    "guia-acogida.md · La primera semana"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": [
+    "5"
+   ],
+   "afirmaciones": [
+    {
+     "texto": "El portátil se bloquea tras 5 minutos sin actividad, según lo indicado en el documento Devices de la política de seguridad de dispositivos («Laptops lock after five minutes without activity»).",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-cruzada-datos-tras-baja",
+   "tipo": "cruzada",
+   "segundos": 6.47,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Según el acuerdo de alojamiento, tras la terminación, Globex mantiene los datos del cliente durante 60 días, entrega una copia en un formato estándar y luego los elimina. Esto se especifica explícitamente en el documento *hosting-agreement-globex.md* bajo la sección de \"Terminación y devolución de datos\", donde indica: \"After termination Globex keeps the customer data for 60 days, delivers it in a standard format and then deletes it\".",
+   "fragmentos": [
+    "hosting-agreement-globex.md · Termination and data return",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "hosting-agreement-globex.md · Term",
+    "hosting-agreement-globex.md · Service levels",
+    "hosting-agreement-globex.md · Services",
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "guia-acogida.md · Vacaciones y permisos"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Según el acuerdo de alojamiento, tras la terminación, Globex mantiene los datos del cliente durante 60 días, entrega una copia en un formato estándar y luego los elimina.",
+     "respaldada": true
+    },
+    {
+     "texto": "Esto se especifica explícitamente en el documento hosting-agreement-globex.md bajo la sección de \"Terminación y devolución de datos\", donde indica: \"After termination Globex keeps the customer data for 60 days, delivers it in a standard format and then deletes it\".",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-cross-carry-over",
+   "tipo": "cruzada",
+   "segundos": 4.17,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "According to Fragmento 1 (from guia-acogida.md), you can carry over five days of leave to the next year, and these must be used before March 31st.",
+   "fragmentos": [
+    "guia-acogida.md · Vacaciones y permisos",
+    "hosting-agreement-globex.md · Term",
+    "hosting-agreement-globex.md · Service levels",
+    "acta-seguimiento-portal-2027-03-10.md · Decisiones",
+    "hosting-agreement-globex.md · Termination and data return",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "booking-api-guide.md · Creating a booking"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": false,
+   "correcta": false,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 1,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "According to Fragmento 1, you can carry over five days of leave to the next year, and these must be used before March 31st.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-cross-backup-frequency",
+   "tipo": "cruzada",
+   "segundos": 8.41,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "The booking database is copied (backed up) every six hours; the rest, once a day at 2:00. Daily backups are kept for 30 days, monthly backups for one year, and annual backups for six years.\n\n<Fragmento 1 · plan-copias-y-continuidad.md · Frecuencia y conservación>\nLa base de datos de reservas se copia cada seis horas; el resto, una vez al día a las 2:00. Las copias diarias se guardan 30 días, las mensuales un año y las anuales seis años. Hay siempre una copia fuera de la oficina y otra desconectada de la red.</Fragmento 1>",
+   "fragmentos": [
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "plan-copias-y-continuidad.md · Pruebas",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "information-security-policy.md · Passwords and sign-in",
+    "booking-api-guide.md · Creating a booking",
+    "acta-constitucion-portal-reservas.md · Alcance",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "booking-api-guide.md · Authentication"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 3,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "The booking database is copied (backed up) every six hours; the rest, once a day at 2:00.",
+     "respaldada": true
+    },
+    {
+     "texto": "Daily backups are kept for 30 days, monthly backups for one year, and annual backups for six years.",
+     "respaldada": true
+    },
+    {
+     "texto": "<Fragmento 1 · plan-copias-y-continuidad.md · Frecuencia y conservación>",
+     "respaldada": true
+    },
+    {
+     "texto": "La base de datos de reservas se copia cada seis horas; el resto, una vez al día a las 2:00.",
+     "respaldada": true
+    },
+    {
+     "texto": "Las copias diarias se guardan 30 días, las mensuales un año y las anuales seis años.",
+     "respaldada": true
+    },
+    {
+     "texto": "Hay siempre una copia fuera de la oficina y otra desconectada de la red.</Fragmento 1>",
+     "respaldada": false
+    }
+   ]
+  },
+  {
+   "id": "ciego-english-webhooks",
+   "tipo": "inglés",
+   "segundos": 4.91,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "The API notifies changes with webhooks. If the partner does not answer with a 2xx status code, the notification is retried five times over 24 hours. Each message is signed with HMAC-SHA256. <Fragmento 1 · booking-api-guide.md · Webhooks>",
+   "fragmentos": [
+    "booking-api-guide.md · Webhooks",
+    "plan-copias-y-continuidad.md · Pruebas",
+    "information-security-policy.md · Phishing and awareness",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "booking-api-guide.md · Rate limits"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 1,
+    "total": 1
+   },
+   "cifras": 3,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "The API notifies changes with webhooks.",
+     "respaldada": false
+    },
+    {
+     "texto": "If the partner does not answer with a 2xx status code, the notification is retried five times over 24 hours.",
+     "respaldada": true
+    },
+    {
+     "texto": "Each message is signed with HMAC-SHA256.",
+     "respaldada": false
+    },
+    {
+     "texto": "<Fragmento 1 · booking-api-guide.md · Webhooks>",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-english-maintenance",
+   "tipo": "inglés",
+   "segundos": 3.11,
+   "abstencion": false,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "Planned hosting maintenance takes place on **Sundays**.",
+   "fragmentos": [
+    "hosting-agreement-globex.md · Service levels",
+    "politica-teletrabajo.md · Horario y disponibilidad",
+    "hosting-agreement-globex.md · Term",
+    "procedimiento-incidencias.md · Guardias",
+    "acta-constitucion-portal-reservas.md · Organización",
+    "guia-acogida.md · La primera semana",
+    "booking-api-guide.md · Creating a booking",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación"
+   ],
+   "posiciones": [
+    1
+   ],
+   "contiene_lo_esperado": true,
+   "correcta": true,
+   "citas": {
+    "correctas": 0,
+    "total": 0
+   },
+   "cifras": 0,
+   "cifras_sin_respaldo": [],
+   "afirmaciones": [
+    {
+     "texto": "Planned hosting maintenance takes place on Sundays.",
+     "respaldada": true
+    }
+   ]
+  },
+  {
+   "id": "ciego-cercana-curso-idiomas",
+   "tipo": "cercana",
+   "segundos": 6.7,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No se puede responder a la pregunta sobre qué academia de idiomas tiene convenio con Acme Corp, ya que ninguno de los fragmentos del contexto proporcionado menciona el nombre de una academia de idiomas ni especifica ningún convenio relacionado con la formación en ese ámbito. Solo se habla de un presupuesto anual para formación (Fragmento 2), cursos obligatorios como prevención de riesgos laborales y protección de datos (Fragmento 5), y que la política de viajes y gastos sustituye a la anterior (Fragmento 7).",
+   "fragmentos": [
+    "hosting-agreement-globex.md · Services",
+    "guia-acogida.md · Formación",
+    "information-security-policy.md · Scope",
+    "guia-acogida.md · Periodo de prueba y evaluación",
+    "guia-acogida.md · La primera semana",
+    "acta-constitucion-portal-reservas.md · Propósito",
+    "politica-viajes-y-gastos.md · A quién se aplica",
+    "acta-constitucion-portal-reservas.md · Presupuesto y plazos"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "ciego-cercana-precio-sala",
+   "tipo": "cercana",
+   "segundos": 6.08,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El contexto proporcionado no contiene información sobre el precio que paga un cliente por una hora de sala de reuniones. Los fragmentos incluyen detalles sobre límites de gastos para viajes, equipos de teletrabajo, hosting (con tarifas mensuales en euros), procedimientos de compras y gestión de reservas técnicas (duraciones mínimas/máximas), pero no establecen la tarifa horaria o el coste por uso para las salas de reuniones.",
+   "fragmentos": [
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "hosting-agreement-globex.md · Fees",
+    "procedimiento-compras.md · Ofertas",
+    "procedimiento-incidencias.md · Guardias",
+    "booking-api-guide.md · Creating a booking",
+    "acta-constitucion-portal-reservas.md · Alcance"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "ciego-cercana-plus-guardia",
+   "tipo": "cercana",
+   "segundos": 6.17,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El documento no especifica un valor monetario fijo (en euros) por cada hora trabajada durante una guardia; solo establece que \"Cada semana de guardia se compensa con un día libre, además de las horas que se trabajen\" (<contexto>, Fragmento 3 · procedimiento-incidencias.md · Guardias). Por tanto, no es posible determinar el coste por hora exclusivamente a partir de la información proporcionada.",
+   "fragmentos": [
+    "politica-viajes-y-gastos.md · Liquidación",
+    "guia-acogida.md · Formación",
+    "procedimiento-incidencias.md · Guardias",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "procedimiento-compras.md · Ofertas",
+    "politica-viajes-y-gastos.md · Transporte"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "ciego-cercana-pasarela-nombre",
+   "tipo": "cercana",
+   "segundos": 6.99,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "El contexto proporcionado menciona que el portal permite \"pago con tarjeta\" y especifica en el [Fragmento 4] que \"no puede empezar hasta que estos estén publicados\" (refiriéndose a la pasarela de pago) y que esta cobra aparte, pero nunca indica el nombre de la empresa que provee la pasarela de pago. Solo se menciona una caída del proveedor de alojamiento llamado \"Globex Hosting\". Por lo tanto, no es posible responder a la pregunta con la información disponible.",
+   "fragmentos": [
+    "acta-constitucion-portal-reservas.md · Organización",
+    "acta-constitucion-app-movil.md · Organización",
+    "procedimiento-compras.md · Quién puede comprar",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones",
+    "acta-constitucion-app-movil.md · Propósito",
+    "registro-riesgos-portal-reservas.md · R-04 Caída del proveedor de alojamiento",
+    "acta-constitucion-portal-reservas.md · Propósito",
+    "acta-constitucion-portal-reservas.md · Alcance"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "ciego-near-password-manager",
+   "tipo": "cercana",
+   "segundos": 2.25,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "",
+   "fragmentos": [
+    "information-security-policy.md · Passwords and sign-in",
+    "booking-api-guide.md · Test environment",
+    "booking-api-guide.md · Authentication",
+    "hosting-agreement-globex.md · Services",
+    "information-security-policy.md · Data classification",
+    "information-security-policy.md · Scope",
+    "hosting-agreement-globex.md · Service levels",
+    "information-security-policy.md · Devices"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "ciego-near-api-fee",
+   "tipo": "cercana",
+   "segundos": 6.35,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "The provided documents describe the costs for hosting services (Fragments 2), office equipment and remote work allowances (Fragment 3), purchase limits (Fragments 1, 5), travel policies (Fragments 6, 7), and technical specifications of the booking API such as request limits and versions (Fragments 4, 8). However, none of these documents mention a monthly fee or any payment required by partners to use the booking API.",
+   "fragmentos": [
+    "procedimiento-compras.md · Ofertas",
+    "hosting-agreement-globex.md · Fees",
+    "politica-teletrabajo.md · Equipo y gastos",
+    "booking-api-guide.md · Overview",
+    "procedimiento-compras.md · Límites de aprobación",
+    "politica-viajes-y-gastos.md · Antes del viaje",
+    "politica-viajes-y-gastos.md · Liquidación",
+    "booking-api-guide.md · Rate limits"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "ciego-ajena-paella",
+   "tipo": "ajena",
+   "segundos": 4.85,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No se encuentra información sobre el tiempo de reposo de la paella en los documentos proporcionados, los cuales cubren temas como gestión de riesgos, permisos, planes de continuidad, prioridades de incidencias y procedimientos administrativos. No puedo responder con el contexto suministrado.",
+   "fragmentos": [
+    "registro-riesgos-portal-reservas.md · R-01 Pasarela de pago",
+    "guia-acogida.md · Vacaciones y permisos",
+    "plan-copias-y-continuidad.md · Objetivos de recuperación",
+    "plan-copias-y-continuidad.md · Frecuencia y conservación",
+    "procedimiento-incidencias.md · Prioridades",
+    "registro-riesgos-portal-reservas.md · R-03 Rechazo del personal de recepción",
+    "procedimiento-compras.md · Recepción y pago",
+    "acta-seguimiento-portal-2027-02-10.md · Decisiones"
+   ],
+   "correcta": true
+  },
+  {
+   "id": "ciego-ajena-jupiter",
+   "tipo": "ajena",
+   "segundos": 4.47,
+   "abstencion": true,
+   "razonamiento_filtrado": false,
+   "error": "",
+   "respuesta": "No puedo responder a tu pregunta sobre cuántas lunas tiene Júpiter, ya que el contexto proporcionado no contiene ninguna información sobre los planetas del sistema solar o sus lunas.",
+   "fragmentos": [
+    "acta-constitucion-portal-reservas.md · Alcance",
+    "acta-constitucion-app-movil.md · Objetivos y criterios de éxito",
+    "politica-viajes-y-gastos.md · Alojamiento y comidas",
+    "acta-constitucion-portal-reservas.md · Objetivos y criterios de éxito",
+    "acta-seguimiento-portal-2027-03-10.md · Decisiones",
+    "acta-seguimiento-portal-2027-03-10.md · Estado",
+    "procedimiento-incidencias.md · Escalado",
+    "acta-seguimiento-portal-2027-03-10.md · Acciones"
+   ],
+   "correcta": true
+  }
+ ],
+ "archivo": "rag-ficticio-ciego-2026-12-30T12-56-50.json"
+}

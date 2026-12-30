@@ -94,7 +94,8 @@ documentos ficticios, 47 preguntas con su evidencia etiquetada y 16 sin respuest
 con `qwen3.5:9b` (24-12-2026), el recall@8 de la búsqueda es de 0,99. La primera medida destapó
 que Jarvis se abstenía en preguntas que sabía contestar; al corregirlo pasó de 38 y 42 aciertos de
 47 a 45 y 46 (dos ejecuciones con cada versión), sin perder ninguna de las 16 abstenciones
-correctas. Definición de cada métrica, límites y lo que se pierde a cambio en [docs/EVALUACION-RAG.md](docs/EVALUACION-RAG.md).
+correctas. Con el prompt actual (30-12-2026, una ejecución) acierta 45 y cita la fuente en las 46
+respuestas que da. Definición de cada métrica, límites y lo que se pierde a cambio en [docs/EVALUACION-RAG.md](docs/EVALUACION-RAG.md).
 
 ## Gestión del proyecto
 
