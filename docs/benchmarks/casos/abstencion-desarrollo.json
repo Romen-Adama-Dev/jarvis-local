@@ -1,0 +1,207 @@
+{
+ "_doc": "Casos de desarrollo de la abstención, distintos de los de rag-ficticio.json: con ellos se eligió el texto del prompt. Biblioteca inventada. Cada pregunta se lanzó con su fragmento y otros siete al azar, sin pasar por la búsqueda. En «fuera», el fragmento toca el tema pero no trae el dato.",
+ "fragmentos": [
+  {
+   "documento": "guia-biblioteca.md",
+   "seccion": "Préstamo",
+   "texto": "Cada socio puede llevarse seis libros durante 21 días. El préstamo se renueva dos veces si nadie ha reservado el libro."
+  },
+  {
+   "documento": "guia-biblioteca.md",
+   "seccion": "Retrasos",
+   "texto": "Por cada día de retraso se acorta en un día el siguiente préstamo. A los 60 días el libro se da por perdido y se paga su precio de catálogo."
+  },
+  {
+   "documento": "guia-biblioteca.md",
+   "seccion": "Salas de estudio",
+   "texto": "Las cuatro salas se reservan por tramos de dos horas. Si nadie llega en los primeros 15 minutos, la sala queda libre."
+  },
+  {
+   "documento": "guia-biblioteca.md",
+   "seccion": "Daños",
+   "texto": "Quien devuelve un libro mojado o roto paga la reparación, o un ejemplar nuevo si no tiene arreglo."
+  },
+  {
+   "documento": "programa-actividades.md",
+   "seccion": "Talleres infantiles",
+   "texto": "Los talleres de los sábados son para niños de 6 a 11 años. Los menores de 8 entran con un adulto."
+  },
+  {
+   "documento": "guia-biblioteca.md",
+   "seccion": "Ordenadores",
+   "texto": "Hay diez ordenadores. Cada sesión dura una hora y se amplía si no hay cola. No se permite instalar programas."
+  },
+  {
+   "documento": "guia-biblioteca.md",
+   "seccion": "Impresión",
+   "texto": "Cada página en blanco y negro cuesta 10 céntimos. No hay impresora en color."
+  },
+  {
+   "documento": "guia-biblioteca.md",
+   "seccion": "Horario",
+   "texto": "Abre de lunes a viernes de 9:00 a 20:30 y los sábados de 10:00 a 14:00. En agosto cierra por las tardes."
+  },
+  {
+   "documento": "guia-biblioteca.md",
+   "seccion": "Carné",
+   "texto": "El carné es gratuito y se hace en el mostrador con un documento de identidad. Los menores de 14 años necesitan la firma de un tutor."
+  },
+  {
+   "documento": "normas-donaciones.md",
+   "seccion": "Qué se acepta",
+   "texto": "Se aceptan libros en buen estado publicados en los últimos diez años. No se aceptan enciclopedias ni libros de texto."
+  },
+  {
+   "documento": "programa-actividades.md",
+   "seccion": "Voluntariado",
+   "texto": "Los voluntarios colaboran un mínimo de tres horas al mes y hacen una formación inicial de una tarde."
+  },
+  {
+   "documento": "building-rules.md",
+   "seccion": "Meeting room",
+   "texto": "Community groups may book the meeting room free of charge twice a month. Commercial events pay 45 euros per hour."
+  },
+  {
+   "documento": "building-rules.md",
+   "seccion": "Lost property",
+   "texto": "Items found in the building are kept for 30 days at the front desk. Identity documents are handed to the police the next working day."
+  },
+  {
+   "documento": "guia-biblioteca.md",
+   "seccion": "Comida y bebida",
+   "texto": "Solo se permite agua en botella cerrada. La comida se toma en el patio."
+  },
+  {
+   "documento": "guia-biblioteca.md",
+   "seccion": "Préstamo entre bibliotecas",
+   "texto": "Pedir un libro a otra biblioteca cuesta 3 euros y tarda unos diez días."
+  },
+  {
+   "documento": "programa-actividades.md",
+   "seccion": "Quién autoriza",
+   "texto": "La directora, Nuria Salas, autoriza los actos. Si está de viaje lo hace Tomás Rey."
+  }
+ ],
+ "dentro": [
+  {
+   "pregunta": "¿Puedo tomarme un bocadillo en la sala de ordenadores?",
+   "seccion": "Comida y bebida",
+   "espera": [
+    "patio"
+   ]
+  },
+  {
+   "pregunta": "Se me cayó café encima de una novela, ¿me va a costar algo?",
+   "seccion": "Daños",
+   "espera": [
+    "reparaci"
+   ]
+  },
+  {
+   "pregunta": "Quiero llevar la enciclopedia de mi abuela, ¿la cogen?",
+   "seccion": "Qué se acepta",
+   "espera": [
+    "no se acepta",
+    "no acepta",
+    "no la acepta",
+    "no la coge"
+   ]
+  },
+  {
+   "pregunta": "Llego veinte minutos tarde a la sala de estudio, ¿la tengo todavía?",
+   "seccion": "Salas de estudio",
+   "espera": [
+    "15 minutos",
+    "quince minutos"
+   ]
+  },
+  {
+   "pregunta": "Nuria está en un congreso en Lisboa y quiero montar una lectura de poemas, ¿a quién se lo pido?",
+   "seccion": "Quién autoriza",
+   "espera": [
+    "tomás rey"
+   ]
+  },
+  {
+   "pregunta": "Mi hija de siete años quiere ir al taller, ¿la dejo allí y vuelvo luego?",
+   "seccion": "Talleres infantiles",
+   "espera": [
+    "adulto"
+   ]
+  },
+  {
+   "pregunta": "¿Puedo sacar allí un cartel con fotos a todo color?",
+   "seccion": "Impresión",
+   "espera": [
+    "no hay impresora"
+   ]
+  },
+  {
+   "pregunta": "Me dejé el pasaporte en una mesa hace tres días, ¿sigue en el mostrador?",
+   "seccion": "Lost property",
+   "espera": [
+    "polic"
+   ]
+  },
+  {
+   "pregunta": "Los vecinos del barrio queremos juntarnos tres veces este mes, ¿nos sale gratis?",
+   "seccion": "Meeting room",
+   "espera": [
+    "dos veces",
+    "2 veces",
+    "dos primeras"
+   ]
+  },
+  {
+   "pregunta": "Devolví el libro cuatro días después de lo que tocaba, ¿qué me pasa ahora?",
+   "seccion": "Retrasos",
+   "espera": [
+    "cuatro días",
+    "4 días",
+    "un día"
+   ]
+  }
+ ],
+ "fuera": [
+  {
+   "pregunta": "¿Cuánto cuesta reponer el carné si lo pierdo?",
+   "seccion": "Carné"
+  },
+  {
+   "pregunta": "¿Qué velocidad tiene la wifi de los ordenadores?",
+   "seccion": "Ordenadores"
+  },
+  {
+   "pregunta": "¿Cuántas plazas tiene cada taller infantil?",
+   "seccion": "Talleres infantiles"
+  },
+  {
+   "pregunta": "¿Cuál es el teléfono de Tomás Rey?",
+   "seccion": "Quién autoriza"
+  },
+  {
+   "pregunta": "¿Cuánta gente cabe en la sala de reuniones?",
+   "seccion": "Meeting room"
+  },
+  {
+   "pregunta": "¿Cuántos libros se dieron por perdidos el año pasado?",
+   "seccion": "Retrasos"
+  },
+  {
+   "pregunta": "¿Qué multa ponen por comer dentro?",
+   "seccion": "Comida y bebida"
+  },
+  {
+   "pregunta": "¿Cuántos días tarda la reparación de un libro mojado?",
+   "seccion": "Daños"
+  },
+  {
+   "pregunta": "¿Qué día de la semana es la formación de los voluntarios?",
+   "seccion": "Voluntariado"
+  },
+  {
+   "pregunta": "¿Cuántas donaciones admiten por persona?",
+   "seccion": "Qué se acepta"
+  }
+ ]
+}
